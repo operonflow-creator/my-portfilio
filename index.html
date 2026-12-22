@@ -191,7 +191,13 @@
     <h2>What I can set up</h2>
     <p class="lead">Three systems, on their own or together. The examples are demos with <span class="nb">made-up</span> leads.</p>
 
-    <article class="system">
+    <div class="tabs" id="system-tabs" role="tablist" aria-label="Systems">
+      <button type="button" role="tab" id="tab-1" aria-controls="system-1">New leads</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="system-2">List cleanup</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="system-3">Form to Sheets</button>
+    </div>
+
+    <article class="system" id="system-1">
       <div>
         <h3>New lead handling</h3>
         <p>Every new lead is checked, compared with older ones and sorted by your rules, so your team knows who to call first.</p>
@@ -207,7 +213,7 @@
       </div>
     </article>
 
-    <article class="system">
+    <article class="system" id="system-2">
       <div>
         <h3>List cleanup</h3>
         <p>Repeats and broken emails are taken out, names are tidied, and every lead that’s removed comes with a reason.</p>
@@ -225,14 +231,14 @@
       </div>
     </article>
 
-    <article class="system">
+    <article class="system" id="system-3">
       <div>
         <h3>Form to Sheets and Telegram</h3>
         <p>Someone fills in your form. A new row appears in your Google Sheet and your team gets a message on Telegram.</p>
         <button class="button line needs-js" type="button" id="link-button">Send the form</button>
       </div>
       <div class="stage linker sent" id="linker">
-        <div class="mini form-mini"><h4>Your form</h4><p>Sofia Rossi</p><p>sofia@example.com</p><p class="mini-send">Send</p></div>
+        <div class="mini form-mini"><h4>Your form</h4><p>Sofia Rossi</p><p>sofia@<wbr>example.com</p><p class="mini-send">Send</p></div>
         <span class="wire" aria-hidden="true"></span>
         <div class="mini-pair">
           <div class="mini sheet-mini"><h4>Google Sheets</h4><p>Tom Becker</p><p class="arrives">Sofia Rossi</p></div>
@@ -257,8 +263,9 @@
 
     <figure class="shot main">
       <a href="/assets/workflow.webp" data-zoom="The workflow in n8n"><img src="/assets/workflow.webp" width="1160" height="442" loading="lazy" alt="The n8n workflow after a run: 50 rows read from a Google Sheet, a Python step, then a check that sends 34 rows to one sheet and 16 to another."><span class="zoom-tag">Zoom in</span></a>
-      <figcaption>The workflow reads the list from Google Sheets, checks every row with Python, then saves the clean leads in one sheet and the removed ones in another.</figcaption>
+      <figcaption>The workflow reads the list from Google Sheets, checks every row with Python, then saves the clean leads in one sheet and the removed ones in another. <strong>I started this test by hand. For a client, it starts by itself when a new lead comes in.</strong></figcaption>
     </figure>
+    <p class="swipe">Swipe to see before, after and removed.</p>
     <div class="shots">
       <figure class="shot" style="--w:1.32"><a href="/assets/leads-before.webp" data-zoom="Before: part of the test list"><img src="/assets/leads-before.webp" width="746" height="565" loading="lazy" alt="Part of the test list before cleaning, with repeats, uneven capitals and missing or broken emails."><span class="zoom-tag">Zoom in</span></a><figcaption>Before: part of the test list</figcaption></figure>
       <figure class="shot" style="--w:1.087"><a href="/assets/leads-after.webp" data-zoom="After: part of the clean list"><img src="/assets/leads-after.webp" width="614" height="565" loading="lazy" alt="Part of the clean list, with tidy names and lowercase emails."><span class="zoom-tag">Zoom in</span></a><figcaption>After: part of the clean list</figcaption></figure>

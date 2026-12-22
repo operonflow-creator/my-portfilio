@@ -315,6 +315,35 @@
     onceSeen(box, .9, go);
   }
 
+  // On phones the three systems share one place, with tabs. On wider screens they all show.
+  function systemTabs() {
+    var tabs = $$('#system-tabs button'), panels = $$('.system'), phone = matchMedia('(max-width: 599px)'), now = 0;
+    function show(i) {
+      now = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) { p.hidden = phone.matches && k !== i; });
+    }
+    function mode() {
+      panels.forEach(function (p, k) {
+        if (phone.matches) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + (k + 1)); }
+        else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); }
+      });
+      show(now);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        to = (to + tabs.length) % tabs.length;
+        show(to); tabs[to].focus();
+      });
+    });
+    phone.addEventListener('change', mode);
+    mode();
+  }
+
   function viewer() {
     var dialog = $('#zoom'), pane = $('#zoom-pane'), img = $('#zoom-img'), level = 1, base = 0;
     if (!dialog.showModal) return; // older browsers just open the picture
@@ -368,5 +397,5 @@
     time(); setInterval(time, 15000);
   }
 
-  try { rest(); viewer(); hero(); jam(); sorter(); cleaner(); linker(); } catch (error) { root.className = ''; throw error; }
+  try { rest(); systemTabs(); viewer(); hero(); jam(); sorter(); cleaner(); linker(); } catch (error) { root.className = ''; throw error; }
 })();
