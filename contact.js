@@ -22,7 +22,7 @@
       if (!el.value.trim()) return 'Add your email so I can reply.';
       return el.validity.valid && /@[^@\s]+\.[^@\s]+$/.test(el.value.trim()) ? '' : 'This email looks incomplete. Check it and try again.';
     },
-    message: function (el) { return el.value.trim() ? '' : 'Write a line or two about your list.'; }
+    message: function (el) { return el.value.trim() ? '' : 'Write a line or two about how you handle leads now.'; }
   };
 
   function showError(id, text) {
@@ -62,7 +62,7 @@
     var link = document.createElement('a');
     link.className = 'email';
     link.textContent = EMAIL;
-    link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('My lead list') +
+    link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('My new leads') +
       '&body=' + encodeURIComponent(form.elements.message.value.trim().slice(0, 1500) + '\n\n' + form.elements.name.value.trim());
     var text = document.createElement('p');
     text.textContent = "Your message didn’t send, but it’s still in the form. Please email me instead:";
@@ -106,7 +106,7 @@
         body: JSON.stringify({
           name: form.elements.name.value.trim(),
           email: form.elements.email.value.trim(),
-          project_type: 'Lead list', // the n8n workflow was built for a form with this field
+          project_type: 'Lead system', // the n8n workflow was built for a form with this field
           message: form.elements.message.value.trim(),
           submitted_at: new Date().toISOString()
         })

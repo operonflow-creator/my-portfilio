@@ -126,3 +126,8 @@ form .button { margin-top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* No single words left alone on a second line */
+.button, caption, .note { text-wrap: balance; }
+nav a { white-space: nowrap; }
+@media (max-width: 340px) { .top { gap: 10px; } nav { gap: 11px; font-size: 1rem; } }
