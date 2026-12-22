@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead list cleanup with n8n and Python | Lalit</title>
+<meta name="description" content="I built a system that cleans lead lists. It takes out repeats and bad emails and gives a reason for each. See the video and the test with 50 made-up leads.">
+<link rel="canonical" href="https://operonflow.software/lead-cleanup/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lalit">
+<meta property="og:url" content="https://operonflow.software/lead-cleanup/">
+<meta property="og:title" content="50 messy leads in. One clean list out.">
+<meta property="og:description" content="I built a system that cleans lead lists. It takes out repeats and bad emails and gives a reason for each.">
+<meta property="og:image" content="https://operonflow.software/assets/lead-cleanup/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words 50 messy leads in, one clean list out. A lead cleanup system built with n8n and Python.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..850&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<!-- Marks that scripts work. If demo.js can't load, the pictures open as normal links instead of in the viewer. -->
+<script>document.documentElement.className = 'js';</script>
+<script src="/demo.js" defer onerror="document.documentElement.className = ''"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top past">
+  <div class="wrap">
+    <a class="name" href="/">Lalit</a>
+    <nav aria-label="Main">
+      <a class="wide" href="/#how">How it works</a>
+      <a href="/#real-build">Real build</a>
+      <a href="/#about">About</a>
+      <a class="cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="story">
+
+<section class="band start">
+  <div class="wrap">
+    <div class="two">
+      <h1>I built a system that cleans lead lists.</h1>
+      <div>
+        <p class="lead">It takes out repeats, leads with no email and emails that can’t work. Every lead it removes comes with a reason. Then it sends a short summary to Telegram.</p>
+        <p>I built it with n8n, Python, Google Sheets and Telegram, and tested it on 50 made-up leads.</p>
+      </div>
+    </div>
+    <figure class="film">
+      <video controls playsinline preload="none" poster="/assets/lead-cleanup/poster.webp" width="1920" height="1080" aria-label="Video of the lead cleanup, from the messy list to the clean one. 53 seconds, no sound."><source src="/assets/lead-cleanup/demo.mp4" type="video/mp4"><a href="/assets/lead-cleanup/demo.mp4">Watch the video</a></video>
+      <figcaption>53 seconds, no sound. All the leads are made up, and I’ve covered the end of every email address. I’ve also shortened the waiting time.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint" id="problem">
+  <div class="wrap two">
+    <div>
+      <h2>The problem</h2>
+      <p class="lead">Lead lists get messy. In this one, some people are listed twice, some have no email, and some emails are typed wrong.</p>
+      <p>Other emails look fine, but their domain can’t receive email. The domain is the part after the @. If you write to one of those, your message can’t arrive.</p>
+    </div>
+    <figure class="shot"><a href="/assets/lead-cleanup/list-before.webp" data-zoom="The list before cleaning"><img src="/assets/lead-cleanup/list-before.webp" width="900" height="505" loading="lazy" alt="A Google Sheet with names, emails and companies. Emma Carter is listed twice, some names have odd capitals or extra spaces, two leads have no email and one has no name."><span class="zoom-tag">Zoom in</span></a><figcaption>The first 22 of the 50 leads, before cleaning.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>How it works</h2>
+        <p class="lead">Every lead goes through the same checks, in the same order.</p>
+      </div>
+      <ol class="log">
+        <li>It reads the list from Google Sheets.</li>
+        <li>It tidies the names and emails, then takes out repeats, missing emails and bad email formats.</li>
+        <li>It checks whether the domain of each email that’s left can receive email.</li>
+        <li>It saves the clean leads in one sheet. The removed leads go in another, with the reason.</li>
+        <li>It sends a short summary to Telegram.</li>
+      </ol>
+    </div>
+    <figure class="shot flow"><a href="/assets/lead-cleanup/workflow.webp" data-zoom="The workflow in n8n"><img src="/assets/lead-cleanup/workflow.webp" width="1520" height="715" loading="lazy" alt="The n8n workflow after the test. It reads 50 leads and checks the format, which sends 16 to the removed list. The other 34 get the domain check: 17 go to the clean list and 17 to the removed list. The last step sends the Telegram summary."><span class="zoom-tag">Zoom in</span></a><figcaption>The workflow in n8n after the test. The numbers on the lines show how many leads went each way. <strong>I started this test by hand. For a client, it starts by itself when a new lead comes in.</strong></figcaption></figure>
+  </div>
+</section>
+
+<section class="band tint" id="results">
+  <div class="wrap">
+    <h2>The results</h2>
+    <p class="lead">I put in 50 made-up leads. 17 came out clean and 33 were removed, each with a reason.</p>
+    <div class="counts" role="img" aria-label="17 clean leads. 33 removed: 17 because the domain can’t receive email, 7 for a bad email format, 6 repeats and 3 with no email.">
+      <div class="ok"><p class="total"><b>17</b> clean</p><div data-squares="17"></div></div>
+      <div class="out"><p class="total"><b>33</b> removed</p>
+        <div class="why"><div><div data-squares="17"></div><p>17 domain can’t receive email</p></div><div><div data-squares="7"></div><p>7 bad email format</p></div><div><div data-squares="6"></div><p>6 repeats</p></div><div><div data-squares="3"></div><p>3 no email</p></div></div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="shot" style="--w:2.222"><a href="/assets/lead-cleanup/list-clean.webp" data-zoom="The clean list: all 17 leads"><img src="/assets/lead-cleanup/list-clean.webp" width="900" height="405" loading="lazy" alt="A Google Sheet with the 17 clean leads. Names are tidy, emails are in small letters, and a last column gives each lead’s row in the first list."><span class="zoom-tag">Zoom in</span></a><figcaption>The clean list: all 17 leads. If a lead had no name, it says “unknown”.</figcaption></figure>
+      <figure class="shot" style="--w:1.291"><a href="/assets/lead-cleanup/list-removed.webp" data-zoom="The removed list: all 33 leads, with the reason"><img src="/assets/lead-cleanup/list-removed.webp" width="955" height="740" loading="lazy" alt="A Google Sheet with the 33 removed leads and a Reason column: domain_no_mail 17 times, invalid_email 7 times, duplicate 6 times and missing_email 3 times."><span class="zoom-tag">Zoom in</span></a><figcaption>The removed list: all 33 leads, with the reason. “domain_no_mail” means the domain can’t receive email.</figcaption></figure>
+    </div>
+    <div class="two">
+      <div>
+        <h3>A summary on Telegram</h3>
+        <p>After each run, the system sends a short message with the totals and the reasons. You can see what happened without opening a sheet.</p>
+      </div>
+      <figure class="shot"><a href="/assets/lead-cleanup/telegram-summary.webp" data-zoom="The summary on Telegram"><img src="/assets/lead-cleanup/telegram-summary.webp" width="822" height="570" loading="lazy" alt="Telegram message: Lead list cleaned. Total 50, clean 17, removed 33, recheck later 0. Why removed: domain can’t get mail 17, bad email format 7, repeats 6, no email 3."><span class="zoom-tag">Zoom in</span></a><figcaption>The message from this test.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="check-down">
+  <div class="wrap">
+    <h2>What happens when the check goes down</h2>
+    <p class="lead">The domain check uses an outside service, and those stop working sometimes. So I broke the check on purpose and ran the 50 leads again. 34 of them couldn’t be checked, so the system saved them in a separate list.</p>
+    <div class="shots">
+      <figure class="shot flow" style="--w:2.126"><a href="/assets/lead-cleanup/workflow-check-down.webp" data-zoom="The same workflow with the check broken"><img src="/assets/lead-cleanup/workflow-check-down.webp" width="1520" height="715" loading="lazy" alt="The same n8n workflow with the domain check broken. 16 leads go to the removed list, 34 go to a list called Recheck and none go to the clean list. The Telegram summary is still sent."><span class="zoom-tag">Zoom in</span></a><figcaption>The same workflow with the check broken. No lead is marked clean without a check: 34 go to the “Recheck” list.</figcaption></figure>
+      <figure class="shot" style="--w:.757"><a href="/assets/lead-cleanup/list-saved-for-recheck.webp" data-zoom="The leads saved for later"><img src="/assets/lead-cleanup/list-saved-for-recheck.webp" width="560" height="740" loading="lazy" alt="A Google Sheet with the saved leads. The reason next to each one is check_failed."><span class="zoom-tag">Zoom in</span></a><figcaption>The saved leads. You can see 33 of the 34 here.</figcaption></figure>
+    </div>
+    <div class="two">
+      <div>
+        <h3>A second workflow checks them again</h3>
+        <p>It checked the 34 saved leads: 17 were clean, 17 were removed and 0 were left. The totals were the same as in the normal run.</p>
+        <p>It tries a lead up to 3 times. If the check still doesn’t work, the lead goes to the removed list.</p>
+      </div>
+      <figure class="shot flow"><a href="/assets/lead-cleanup/workflow-recheck.webp" data-zoom="The second workflow in n8n"><img src="/assets/lead-cleanup/workflow-recheck.webp" width="1530" height="736" loading="lazy" alt="The second n8n workflow. It reads the 34 saved leads and checks them again: 17 pass and 17 are rejected. The paths for another try and for giving up are grey, because no lead needed them."><span class="zoom-tag">Zoom in</span></a><figcaption>The second workflow in n8n. The last step has a red outline because it was still running when I took this picture.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="limits">
+  <div class="wrap two">
+    <h2>What it doesn’t do</h2>
+    <ul class="limits">
+      <li><h3>It doesn’t prove that a person’s inbox exists</h3><p>It checks the email format and whether the domain can receive email. It can’t tell you if that person’s inbox is really there.</p></li>
+      <li><h3>It doesn’t guess missing or wrong emails</h3><p>If an email is missing or typed wrong, the lead goes to the removed list with the reason.</p></li>
+      <li><h3>It doesn’t start the second workflow by itself yet</h3><p>I’ve built and tested the second workflow, but it isn’t running on a schedule yet.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <h2>Is your lead list messy too?</h2>
+    <p class="lead">Tell me how you handle new leads now. I reply within 24 hours.</p>
+    <a class="button" href="/#contact">Contact me</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Lalit, Nepal</p><a href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-bar"><p id="zoom-title"></p><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-close">Close</button></div>
+  <div class="zoom-pane" id="zoom-pane"><img id="zoom-img" alt=""></div>
+</dialog>
+</body>
+</html>

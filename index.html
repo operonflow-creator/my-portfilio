@@ -251,27 +251,27 @@
 
 <section class="band" id="real-build">
   <div class="wrap">
-    <h2>A real build: cleaning a list of 50 test leads</h2>
-    <p class="lead">This one isn’t a demo. It’s a workflow I built in n8n with a Python step. I ran it on 50 test leads: 34 came out clean, and 16 were removed with a reason for each.</p>
-
-    <div class="counts" role="img" aria-label="34 clean leads. 16 removed: 6 repeats, 7 broken emails and 3 with no email.">
-      <div class="count ok"><p><b>34</b> clean</p><div data-squares="34"></div></div>
-      <div class="count"><p><b>7</b> broken emails</p><div data-squares="7"></div></div>
-      <div class="count"><p><b>6</b> repeats</p><div data-squares="6"></div></div>
-      <div class="count"><p><b>3</b> no email</p><div data-squares="3"></div></div>
+    <h2>A real build</h2>
+    <!-- One <article class="project"> per project. A single project fills the row. Add another after it and they sit side by side. -->
+    <div class="projects">
+      <article class="project">
+        <div>
+          <h3>Cleaning a messy list of 50 leads</h3>
+          <p>I built this with n8n, Python, Google Sheets and Telegram. I tested it on 50 made-up leads: 17 came out clean and 33 were removed, each with a reason.</p>
+        </div>
+        <figure class="film">
+          <video controls playsinline preload="none" poster="/assets/lead-cleanup/poster.webp" width="1920" height="1080" aria-label="Video of the lead cleanup, from the messy list to the clean one. 53 seconds, no sound."><source src="/assets/lead-cleanup/demo.mp4" type="video/mp4"><a href="/assets/lead-cleanup/demo.mp4">Watch the video</a></video>
+          <figcaption>53 seconds, no sound</figcaption>
+        </figure>
+        <div class="counts" role="img" aria-label="17 clean leads. 33 removed: 17 because the domain can’t receive email, 7 for a bad email format, 6 repeats and 3 with no email.">
+          <div class="ok"><p class="total"><b>17</b> clean</p><div data-squares="17"></div></div>
+          <div class="out"><p class="total"><b>33</b> removed</p>
+            <div class="why"><div><div data-squares="17"></div><p>17 domain can’t receive email</p></div><div><div data-squares="7"></div><p>7 bad email format</p></div><div><div data-squares="6"></div><p>6 repeats</p></div><div><div data-squares="3"></div><p>3 no email</p></div></div>
+          </div>
+        </div>
+        <a class="button" href="/lead-cleanup/">See how it works</a>
+      </article>
     </div>
-
-    <figure class="shot main">
-      <a href="/assets/workflow.webp" data-zoom="The workflow in n8n"><img src="/assets/workflow.webp" width="1160" height="442" loading="lazy" alt="The n8n workflow after a run: 50 rows read from a Google Sheet, a Python step, then a check that sends 34 rows to one sheet and 16 to another."><span class="zoom-tag">Zoom in</span></a>
-      <figcaption>The workflow reads the list from Google Sheets, checks every row with Python, then saves the clean leads in one sheet and the removed ones in another. <strong>I started this test by hand. For a client, it starts by itself when a new lead comes in.</strong></figcaption>
-    </figure>
-    <p class="swipe">Swipe to see before, after and removed.</p>
-    <div class="shots">
-      <figure class="shot" style="--w:1.32"><a href="/assets/leads-before.webp" data-zoom="Before: part of the test list"><img src="/assets/leads-before.webp" width="746" height="565" loading="lazy" alt="Part of the test list before cleaning, with repeats, uneven capitals and missing or broken emails."><span class="zoom-tag">Zoom in</span></a><figcaption>Before: part of the test list</figcaption></figure>
-      <figure class="shot" style="--w:1.087"><a href="/assets/leads-after.webp" data-zoom="After: part of the clean list"><img src="/assets/leads-after.webp" width="614" height="565" loading="lazy" alt="Part of the clean list, with tidy names and lowercase emails."><span class="zoom-tag">Zoom in</span></a><figcaption>After: part of the clean list</figcaption></figure>
-      <figure class="shot last" style="--w:2.145"><a href="/assets/leads-removed.webp" data-zoom="Removed: all 16 leads, with the reason"><img src="/assets/leads-removed.webp" width="1152" height="537" loading="lazy" alt="The 16 removed leads, each marked duplicate, invalid email or missing email."><span class="zoom-tag">Zoom in</span></a><figcaption>Removed: all 16 leads, with the reason</figcaption></figure>
-    </div>
-    <p class="small">These are test leads. I’ve covered the email addresses so they can’t be used.</p>
   </div>
 </section>
 
@@ -338,10 +338,5 @@
 <footer class="foot">
   <div class="wrap"><p>© 2026 Lalit, Nepal</p><a href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></div>
 </footer>
-
-<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
-  <div class="zoom-bar"><p id="zoom-title"></p><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-close">Close</button></div>
-  <div class="zoom-pane" id="zoom-pane"><img id="zoom-img" alt=""></div>
-</dialog>
 </body>
 </html>
