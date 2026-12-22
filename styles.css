@@ -288,7 +288,7 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 .sent .chat-mini .arrives { transition-delay: .35s; }
 
 /* Real build */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px 48px; margin-top: 36px; }
+.projects { display: grid; gap: 64px 48px; margin-top: 36px; }
 .project { display: grid; gap: 24px; align-content: start; }
 .project > * { min-width: 0; }
 .project h3 + p { margin-top: 10px; max-width: 34em; }
@@ -307,7 +307,7 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 .shot a { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
 .shot img { width: 100%; }
 .shot figcaption { margin-top: 10px; color: var(--soft); line-height: 1.45; }
-.shot.main { margin-top: 40px; }
+.shot.main { margin-top: 36px; }
 .shot figcaption { max-width: 46em; }
 .shot figcaption strong { display: block; margin-top: 8px; color: var(--ink); font-weight: 600; }
 .zoom-tag { position: absolute; right: 10px; bottom: 10px; padding: 8px 12px; border-radius: 9px; background: var(--field); font-size: .9375rem; font-weight: 700; line-height: 1.1; }
@@ -331,17 +331,20 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 .start { padding-top: clamp(28px, 4.4vw, 60px); }
 .start .two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
 .start h1 { font-size: clamp(2.25rem, 5.4vw, 4.375rem); line-height: 1; letter-spacing: -.035em; }
-.start .lead { margin-top: 0; color: inherit; }
+.start .lead { color: inherit; }
+.story .two .lead:first-child { margin-top: 0; }
 .start .film { margin-top: 36px; }
 .story .two p + p { margin-top: 14px; }
 .story h3 + p { margin-top: 8px; }
 .story .log { grid-area: auto; }
 .story .counts + .shots { margin-top: 48px; }
-.story .counts, .story .two + .shot, .story .shots + .two { margin-top: 48px; }
-.story .shots + .two { align-items: center; }
+.story .counts, .story .two + .shot, .story .two + .shots, .story .shots + .two, .story .shot + .two { margin-top: 48px; }
+.story .shots + .two, .story .shot + .two { align-items: center; }
 .limits li + li { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .limits p { max-width: 38em; }
 .lead + .button { margin-top: 24px; }
+.other { margin-top: 24px; font-size: .9375rem; color: var(--soft); }
+.other a { display: inline-block; padding-block: 8px; color: var(--ink); font-weight: 600; }
 
 /* Steps, about, contact */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 36px; counter-reset: s; }
@@ -376,16 +379,14 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
   /* Keeps the play button on the first screen */
   .start .film { display: grid; grid-template-columns: minmax(0, max(600px, calc((100svh - 376px) * 16 / 9))) minmax(200px, 1fr); gap: 24px; align-items: end; }
 }
-/* Room for the counts on one line, and for a single project with its video beside the text */
 @media (min-width: 860px) {
-  .project:only-child { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 24px 72px; }
-  .project:only-child > * { grid-column: 1; }
-  .project:only-child > .film { grid-area: 1 / 2 / 3; }
-  .project:only-child > .button { grid-row: 2; align-self: start; }
-  .project:only-child > .counts { grid-area: 3 / 1 / 4 / 3; margin-top: 16px; }
-  .project:only-child .counts, .story .counts { grid-template-columns: minmax(0, 17fr) minmax(0, 36fr); gap: 40px; }
-  .project:only-child .why, .story .counts .why { grid-template-columns: minmax(0, 17fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 5fr); }
-  .project:only-child .why > :first-child, .story .counts .why > :first-child { grid-column: auto; }
+  /* Two projects side by side. Their text, videos and buttons share rows, so they line up. */
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project { grid-row: span 3; grid-template-rows: subgrid; }
+  /* Room for the counts on one line */
+  .story .counts { grid-template-columns: minmax(0, 17fr) minmax(0, 36fr); gap: 40px; }
+  .story .counts .why { grid-template-columns: minmax(0, 17fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 5fr); }
+  .story .counts .why > :first-child { grid-column: auto; }
 }
 @media (max-width: 1159px) { .jam-grid, .two, .system { column-gap: 40px; } }
 @media (max-width: 999px) {
@@ -452,7 +453,9 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
   .project { gap: 22px; }
   .project > .button, .lead + .button { justify-self: stretch; display: flex; }
   .start .film { margin-top: 26px; }
-  .story .counts, .story .two + .shot, .story .shots + .two { margin-top: 32px; }
+  .story .counts, .story .two + .shot, .story .two + .shots, .story .shots + .two, .story .shot + .two { margin-top: 32px; }
+  .shot.main { margin-top: 28px; }
+  .shot.strip a { padding-bottom: 42px; background: #fff; }
   [data-squares] { gap: 3px; }
   [data-squares] i { width: 13px; height: 13px; }
   .shots, .story .counts + .shots { flex-direction: column; margin-top: 32px; }
@@ -469,8 +472,9 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 @media (max-width: 350px) {
   .try-row { flex-direction: column; }
   .try-row input { flex: none; }
-  .top nav { gap: 10px; }
+  .top nav { gap: 8px; }
   .top nav a { font-size: .9375rem; }
+  .top nav .cta { padding-inline: 10px; }
   .bin { padding: 7px; }
   [data-squares] i { width: 11px; height: 11px; }
   .bin .lead-card { padding: 7px 5px; font-size: .875rem; }
