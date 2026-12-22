@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form leads to Google Sheets and Telegram | Lalit</title>
+<meta name="description" content="I built a system that checks every new form lead, saves the good ones in Google Sheets and sends me a Telegram alert. See the video and the test.">
+<link rel="canonical" href="https://operonflow.software/form-leads/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lalit">
+<meta property="og:url" content="https://operonflow.software/form-leads/">
+<meta property="og:title" content="From your form to your phone.">
+<meta property="og:description" content="I built a system that checks every new form lead, saves the good ones in Google Sheets and sends me a Telegram alert.">
+<meta property="og:image" content="https://operonflow.software/assets/form-leads/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words From your form to your phone. A new lead system built with n8n and Python.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..850&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<!-- Marks that scripts work. If demo.js can't load, the pictures open as normal links instead of in the viewer. -->
+<script>document.documentElement.className = 'js';</script>
+<script src="/demo.js" defer onerror="document.documentElement.className = ''"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top past">
+  <div class="wrap">
+    <a class="name" href="/">Lalit</a>
+    <nav aria-label="Main">
+      <a class="wide" href="/#how">How it works</a>
+      <a href="/#real-build">Real builds</a>
+      <a href="/#about">About</a>
+      <a class="cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="story">
+
+<section class="band start">
+  <div class="wrap">
+    <div class="two">
+      <h1>I built a system that checks new form leads.</h1>
+      <div>
+        <p class="lead">When someone sends the form, it tidies the details and checks the lead. A good lead is saved, and I get an alert on Telegram. A rejected lead goes in a separate list, with the reason.</p>
+        <p>I built it with Tally for the form, n8n, Python, Google Sheets and Telegram.</p>
+      </div>
+    </div>
+    <figure class="film">
+      <video controls playsinline preload="none" poster="/assets/form-leads/poster.webp" width="1920" height="1080" aria-label="Video of a new form lead, from the form to the Telegram alert, then the same form sent again. 39 seconds, no sound."><source src="/assets/form-leads/demo.mp4" type="video/mp4"><a href="/assets/form-leads/demo.mp4">Watch the video</a></video>
+      <figcaption>39 seconds, no sound. The lead is made up, and I’ve covered the end of the email address. I’ve also shortened the waiting time.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint" id="problem">
+  <div class="wrap two">
+    <h2>The problem</h2>
+    <div>
+      <p class="lead">Someone sends your form. Then a person has to copy the details into a sheet, check them and tell the team.</p>
+      <p>Some leads have no email, or the email is typed wrong. Some people send the form twice, so your list fills up with repeats.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>How it works</h2>
+        <p class="lead">Every lead from the form goes through the same steps.</p>
+      </div>
+      <ol class="log">
+        <li>Someone fills in the form and sends it.</li>
+        <li>The system tidies the details.</li>
+        <li>It checks for a missing email, a wrong email format and a repeat.</li>
+        <li>A good lead is saved in the accepted list, and I get an alert on Telegram.</li>
+        <li>A rejected lead is saved in a separate list, with the reason. No alert is sent.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure class="shot" style="--w:.906"><a href="/assets/form-leads/form.webp" data-zoom="The form, filled in with a made-up lead"><img src="/assets/form-leads/form.webp" width="580" height="640" loading="lazy" alt="A form with the name Example, an email with the end covered, the company XYZ and a budget of 10000. The question Can we contact you is answered Yes."><span class="zoom-tag">Zoom in</span></a><figcaption>The form, made with Tally and filled in with a made-up lead.</figcaption></figure>
+      <figure class="shot flow" style="--w:3"><a href="/assets/form-leads/workflow-new-lead.webp" data-zoom="The workflow in n8n with a new lead"><img src="/assets/form-leads/workflow-new-lead.webp" width="1560" height="520" loading="lazy" alt="The n8n workflow with a new lead. It reads the saved leads and checks the new one. The lead takes the path for good leads: it is saved, then a Telegram alert is sent. The path to the rejected list is grey."><span class="zoom-tag">Zoom in</span></a><figcaption>The workflow in n8n after the first test. The green path is the one the lead took. <strong>I started each test by hand. For a client, it stays switched on and starts by itself when someone sends the form.</strong></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="result">
+  <div class="wrap">
+    <h2>The result</h2>
+    <p class="lead">I sent the form with made-up details. The lead passed the checks and was saved in the accepted list.</p>
+    <figure class="shot main strip"><a href="/assets/form-leads/list-accepted.webp" data-zoom="The accepted list"><img src="/assets/form-leads/list-accepted.webp" width="1040" height="160" loading="lazy" alt="A Google Sheet with one lead: Example, company XYZ, an email with the end covered, budget 10000, consent TRUE and status accepted. The Reasons column is empty."><span class="zoom-tag">Zoom in</span></a><figcaption>The accepted list, with the new lead. “Consent” means it’s OK to contact them.</figcaption></figure>
+    <div class="two">
+      <div>
+        <h3>An alert on Telegram</h3>
+        <p>I also got this message. It shows the name, email, company, budget and whether it’s OK to contact them.</p>
+      </div>
+      <figure class="shot"><a href="/assets/form-leads/telegram-alert.webp" data-zoom="The alert on Telegram"><img src="/assets/form-leads/telegram-alert.webp" width="705" height="522" loading="lazy" alt="Telegram message: New lead. Name Example, an email with the end covered, company XYZ, budget 10000, OK to contact Yes."><span class="zoom-tag">Zoom in</span></a><figcaption>The alert from this test.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sent-twice">
+  <div class="wrap">
+    <h2>What happens when someone sends it twice</h2>
+    <p class="lead">I sent the form again with the same details. This time the lead was rejected as “duplicate”, which means it’s a repeat. The accepted list still had one row.</p>
+    <figure class="shot main flow"><a href="/assets/form-leads/workflow-repeat.webp" data-zoom="The same workflow with a repeat"><img src="/assets/form-leads/workflow-repeat.webp" width="1560" height="520" loading="lazy" alt="The same n8n workflow with the repeat. After the check, the lead takes the path to the rejected list. The path to the accepted list and the Telegram alert is grey."><span class="zoom-tag">Zoom in</span></a><figcaption>The same workflow with the repeat. The lead goes to the rejected list, and no alert is sent.</figcaption></figure>
+    <figure class="shot main strip"><a href="/assets/form-leads/list-rejected.webp" data-zoom="The rejected list, with the reason"><img src="/assets/form-leads/list-rejected.webp" width="1034" height="160" loading="lazy" alt="A Google Sheet with one lead: Example, company XYZ, an email with the end covered, budget 10000, consent TRUE, status rejected and the reason duplicate."><span class="zoom-tag">Zoom in</span></a><figcaption>The rejected list, with the reason in the last column.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band tint" id="limits">
+  <div class="wrap two">
+    <h2>What it doesn’t do</h2>
+    <ul class="limits">
+      <li><h3>It doesn’t prove that a person’s inbox exists</h3><p>It checks the email format only. It can’t tell you if the inbox is really there.</p></li>
+      <li><h3>It doesn’t send an alert for a rejected lead</h3><p>You’ll find rejected leads in their own list, with the reason.</p></li>
+      <li><h3>The video doesn’t show every check</h3><p>My test shows the repeat check. It doesn’t show the checks for a missing email or a wrong email format.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <h2>Do your leads come in through a form?</h2>
+    <p class="lead">Tell me how you handle new leads now. I reply within 24 hours.</p>
+    <a class="button" href="/#contact">Contact me</a>
+    <p class="other">My other project: <a href="/lead-cleanup/">Cleaning a messy list of 50 leads</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Lalit, Nepal</p><a href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-bar"><p id="zoom-title"></p><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-close">Close</button></div>
+  <div class="zoom-pane" id="zoom-pane"><img id="zoom-img" alt=""></div>
+</dialog>
+</body>
+</html>
