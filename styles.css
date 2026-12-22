@@ -1,0 +1,128 @@
+:root {
+  --paper: #F6F2EA;
+  --field: #FFFDF9;
+  --ink: #1B1A17;
+  --soft: #575247;
+  --line: #D6CEBF;
+  --field-line: #8C8576;
+  --pen: #1D3FBB;
+  --pen-dark: #15308F;
+  --gap: clamp(56px, 8vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.55 Newsreader, Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3, p, ol, table { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+a { color: var(--pen); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--pen-dark); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+[id] { scroll-margin-top: 24px; }
+
+.wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--paper); padding: 8px 12px; }
+
+/* Header: scrolls away with the page, so it never covers a section title */
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.top a { color: var(--ink); text-decoration: none; padding-block: 8px; }
+.top a:hover { color: var(--pen); text-decoration: underline; }
+.name { font-size: 1.375rem; font-weight: 600; }
+nav { display: flex; gap: clamp(14px, 3vw, 32px); font-size: 1.0625rem; }
+
+/* Opening */
+.hero { padding-block: clamp(40px, 7vw, 88px) clamp(48px, 6vw, 80px); }
+h1 { font-size: clamp(2.75rem, 8.2vw, 5.5rem); line-height: 1.02; letter-spacing: -0.028em; max-width: 12em; }
+.lead { font-size: clamp(1.1875rem, 2vw, 1.4375rem); line-height: 1.5; color: var(--soft); max-width: 33em; margin-top: clamp(20px, 2.6vw, 32px); text-wrap: pretty; }
+.button {
+  display: inline-block; margin-top: clamp(24px, 2.6vw, 34px); padding: 14px 24px 13px;
+  background: var(--pen); color: #fff; border: 0; border-radius: 3px;
+  font-family: inherit; font-size: 1.1875rem; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--pen-dark); color: #fff; }
+.button[aria-disabled="true"] { background: var(--soft); cursor: default; }
+
+/* Corrected list */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+caption { text-align: left; color: var(--soft); padding-bottom: 14px; }
+th { text-align: left; font-weight: 500; font-size: 1rem; color: var(--soft); padding: 0 20px 8px 0; }
+th:nth-child(1) { width: 22%; }
+th:nth-child(2) { width: 54%; }
+td { border-top: 1px solid var(--line); padding: 13px 20px 12px 0; vertical-align: top; overflow-wrap: anywhere; }
+tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+del { color: var(--soft); text-decoration: line-through 1.5px var(--pen); text-decoration-skip-ink: none; margin-right: 0.3em; }
+ins { display: inline-block; color: var(--pen); font-weight: 500; text-decoration: none; }
+.note { color: var(--pen); font-style: italic; }
+
+/* Sections */
+.section { margin-top: var(--gap); padding-top: clamp(28px, 3.4vw, 44px); border-top: 2px solid var(--ink); }
+h2 { font-size: clamp(2rem, 4vw, 2.875rem); line-height: 1.1; letter-spacing: -0.018em; }
+h3 { font-size: 1.4375rem; line-height: 1.25; }
+
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: clamp(28px, 3.4vw, 44px); }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step) "."; display: block; color: var(--pen); font-style: italic; font-size: 2.25rem; line-height: 1; margin-bottom: 14px; }
+.steps p { color: var(--soft); margin-top: 8px; text-wrap: pretty; }
+
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 64px; align-items: start; }
+.prose { font-size: clamp(1.1875rem, 1.9vw, 1.375rem); max-width: 34em; text-wrap: pretty; }
+.prose p + p { margin-top: 1em; }
+.photo { display: block; width: 100%; max-width: 320px; height: auto; grid-column: 1; }
+.photo + .prose { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Contact */
+#contact h2 + p { margin-top: 16px; color: var(--soft); }
+.email { display: inline-block; padding-block: 8px; font-size: 1.375rem; overflow-wrap: anywhere; }
+.field { margin-bottom: 20px; }
+label { display: block; font-weight: 500; margin-bottom: 6px; }
+input, textarea {
+  display: block; width: 100%; padding: 12px 14px; font: inherit; color: var(--ink);
+  background: var(--field); border: 1px solid var(--field-line); border-radius: 3px;
+}
+textarea { resize: vertical; min-height: 7em; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 0; border-color: var(--pen); }
+[aria-invalid="true"] { border-color: #A3261B; border-width: 2px; }
+.error { color: #A3261B; font-size: 1.0625rem; margin-top: 6px; }
+form .button { margin-top: 4px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.status:not(:empty) { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.status:focus { outline: none; }
+
+.foot { margin-top: var(--gap); padding-block: 0 36px; color: var(--soft); font-size: 1.0625rem; }
+
+@media (max-width: 1040px) {
+  th:nth-child(1) { width: 26%; }
+  th:nth-child(2) { width: 46%; }
+}
+
+@media (max-width: 760px) {
+  :root { --gap: 48px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); }
+  .steps li::before { font-size: 1.75rem; margin: 0; grid-row: span 2; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .photo + .prose { grid-column: 1; grid-row: auto; }
+
+  /* Each lead becomes its own block: name, email, then the note */
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  caption { display: block; }
+  tbody tr { border-top: 1px solid var(--line); padding-block: 14px; }
+  tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  td, tbody tr:last-child td { border: 0; padding: 0; }
+  td:first-child { font-weight: 500; font-size: 1.25rem; }
+  td.note { margin-top: 4px; font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
