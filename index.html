@@ -3,141 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lalit | Systems that check and sort your new leads</title>
-<meta name="description" content="I’m Lalit. I build systems that check and sort new leads for small businesses and marketing agencies: repeats removed, broken details caught, good leads sent where your team works.">
+<title>Lalit | Lead systems for small businesses and marketing agencies</title>
+<meta name="description" content="Stop copying leads by hand. I build the system that checks, sorts and saves every new lead, then tells your team. For small businesses and marketing agencies.">
 <link rel="canonical" href="https://operonflow.software/">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#FF5A30">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lalit">
 <meta property="og:url" content="https://operonflow.software/">
-<meta property="og:title" content="I build systems that check and sort your new leads for you.">
-<meta property="og:description" content="For small businesses and marketing agencies. Repeats removed, broken details caught, and every good lead sent where your team works.">
+<meta property="og:title" content="Stop copying leads by hand.">
+<meta property="og:description" content="I build the system that checks, sorts and saves every new lead, then tells your team.">
 <meta property="og:image" content="https://operonflow.software/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words: I build systems that check and sort your new leads for you, with a lead corrected in blue pen underneath.">
+<meta property="og:image:alt" content="The words Stop copying leads by hand, above a drawing of a machine that checks, sorts and saves a lead.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..850&display=swap">
 <link rel="stylesheet" href="/styles.css">
+<!-- Marks that scripts work. If demo.js can't load, the page goes back to its plain version with all text showing. -->
+<script>document.documentElement.className = 'js';</script>
+<script src="/demo.js" defer onerror="document.documentElement.className = ''"></script>
 <script src="/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="wrap top">
-  <a class="name" href="/">Lalit</a>
-  <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="/">Lalit</a>
+    <nav aria-label="Main">
+      <a class="wide" href="#how">How it works</a>
+      <a href="#real-build">Real build</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
 
-<section class="wrap hero">
-  <h1>I build systems that check and sort your new leads for you.</h1>
-  <p class="lead">For small businesses and marketing agencies. Repeats removed, broken details caught, and every good lead sent where your team works.</p>
-  <a class="button" href="#contact">Tell me how you handle leads now</a>
-</section>
+<section class="hero" id="hero">
+  <div class="wrap intro" id="intro">
+    <div>
+      <h1>Stop copying leads by hand.</h1>
+      <p class="sub">I build the system that checks, sorts and saves every new lead, then tells your team.</p>
+    </div>
+    <form class="try needs-js" id="try" autocomplete="off">
+      <label for="who">Run it with your name</label>
+      <div class="try-row"><input id="who" maxlength="24" placeholder="Your name" spellcheck="false"><button class="button dark" type="submit">Send a test lead</button></div>
+      <div class="try-foot"><p>This is a demo. Nothing you type is sent or saved.</p><button class="quiet" type="button" id="pause">Pause</button></div>
+    </form>
+  </div>
 
-<section class="wrap sample" aria-label="Example of what the system does">
-  <table role="table">
-    <caption>Sample data: what the system does to each new lead</caption>
-    <thead role="rowgroup">
-      <tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Email</th><th role="columnheader" scope="col">What changed</th></tr>
-    </thead>
-    <tbody role="rowgroup">
-      <tr role="row">
-        <td role="cell">Emma Carter</td>
-        <td role="cell">emma@brightpath.example</td>
-        <td role="cell" class="note">fine as it is</td>
-      </tr>
-      <tr role="row">
-        <td role="cell"><del>liam&nbsp;&nbsp;&nbsp;turner</del> <ins>Liam Turner</ins></td>
-        <td role="cell"><del>Liam.Turner@NorthLane.example</del> <ins>liam.turner@northlane.example</ins></td>
-        <td role="cell" class="note">capitals and spaces fixed</td>
-      </tr>
-      <tr role="row">
-        <td role="cell"><del>EMMA CARTER</del></td>
-        <td role="cell"><del>Emma@BrightPath.example</del></td>
-        <td role="cell" class="note">repeat of Emma, taken out</td>
-      </tr>
-      <tr role="row">
-        <td role="cell">Olivia Brooks</td>
-        <td role="cell">olivia@greenleaf.example</td>
-        <td role="cell" class="note">fine as it is</td>
-      </tr>
-      <tr role="row">
-        <td role="cell"><del>Mason Reed</del></td>
-        <td role="cell"><del>mason.reed@bluepeak</del></td>
-        <td role="cell" class="note">email is incomplete, taken out</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+  <div class="machine s1 s2 s3 s4 s5 s6 at6 done" id="machine" role="region" aria-label="Demo of a lead moving through the system">
+    <div class="now" id="now" aria-hidden="true">
+      <p><b id="now-count">Step 6 of 6</b><span id="now-name">Team alerted</span></p>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="view"><div class="world">
+      <div class="ground"></div>
+      <svg class="art" viewBox="0 0 1480 490" aria-hidden="true">
+        <g fill="#221016">
+          <path d="M58 250h18v120H58zM204 250h18v120h-18z"/>
+          <path d="M288 200h18v170h-18zM454 200h18v170h-18z"/>
+          <path d="M536 240h18v130h-18zM686 240h18v130h-18z"/>
+          <path d="M776 230h18v140h-18zM926 230h18v140h-18z"/>
+          <path d="M1016 240h18v130h-18zM1166 240h18v130h-18z"/><rect x="986" y="34" width="228" height="226" rx="18"/>
+          <rect x="1329" y="250" width="22" height="120"/>
+        </g>
+        <g class="tops">
+        <path d="M289 200h182a13 13 0 0 1 0 26H289a13 13 0 0 1 0-26zM377 4h6v30h-6zM697 12h6v60h-6z" fill="#221016"/><circle cx="380" cy="118" r="94" fill="#221016"/>
+        <circle cx="380" cy="10" r="9" fill="#FFC83D"/>
+        <circle cx="380" cy="118" r="70" fill="#FFF6E8"/>
+        <g class="iris"><circle cx="380" cy="118" r="38" fill="#FFC83D"/><circle cx="380" cy="118" r="18" fill="#221016"/><circle cx="387" cy="111" r="5" fill="#FFF6E8"/></g>
+        <circle class="lid" cx="380" cy="118" r="72" fill="#4A2630"/>
+        <rect x="518" y="52" width="204" height="196" rx="16" fill="#FFC83D"/>
+        <g><rect class="dr" style="--i:0" x="530" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:1" x="591" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:2" x="652" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:3" x="530" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:4" x="591" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:5" x="652" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:6" x="530" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="206" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:7" x="591" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="206" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:8" x="652" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="206" width="22" height="6" rx="3" fill="#221016"/></g>
+        <g class="flag"><path d="M700 14H596l12 18-12 18h104z" fill="#0F7D47"/><text x="656" y="37.500" text-anchor="middle" font-size="15.500" font-weight="760" fill="#fff">New lead</text></g>
+        <path d="M860 214H746A114 114 0 0 1 803 115.300Z" fill="#FFF6E8"/><path d="M860 214 803 115.300A114 114 0 0 1 917 115.300Z" fill="#FFC83D"/><path d="M860 214 917 115.300A114 114 0 0 1 974 214Z" fill="#FFBBA8"/>
+        <g font-size="16" font-weight="720" fill="#221016" text-anchor="middle"><text x="788" y="184">Later</text><text x="860" y="128">Call first</text><text x="930" y="184">Not a fit</text></g>
+        <path class="needle" d="M852 214 860 160 868 214Z" fill="#221016"/><circle cx="860" cy="214" r="15" fill="#221016"/><rect x="738" y="214" width="244" height="26" rx="13" fill="#221016"/>
+        </g>
+        <g class="ring" fill="none" stroke="#221016" stroke-width="6" stroke-linecap="round"><path d="M1254 66q-14 24 0 48M1238 52q-24 38 0 76M1426 66q14 24 0 48M1442 52q24 38 0 76"/></g>
+        <rect x="-2000" y="368" width="5480" height="44" fill="#221016"/>
+        <g id="rollers"></g>
+      </svg>
+      <div class="tread"></div>
+      <div class="card"><b data-name>Maya Lopez</b><span data-email>maya@example.com</span><div class="chips"><i class="c-new">New</i><i class="c-sort" data-sort>Call first</i></div>
+        <svg class="stamp" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F7D47"/><path d="m11 21 6 6 12-13" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <svg class="art beam-layer" viewBox="0 0 1480 490" aria-hidden="true"><path class="beam" d="M368 206h24l84 160H284Z" fill="#FFC83D"/></svg>
+      <div class="panel" aria-hidden="true"><p class="title">Your website form</p><div class="f">Maya Lopez</div><div class="f">maya@example.com</div><div class="f">Quote for a website</div><div class="send">Send</div></div>
+      <div class="slot"></div>
+      <div class="sheet" aria-hidden="true"><p class="title">Google Sheets</p><div class="r h"><span>Name</span><span>Sorted</span></div><div class="r"><span>Tom Becker</span><span>Later</span></div><div class="r"><span>Aisha Khan</span><span>Call first</span></div><div class="r new"><span data-name>Maya Lopez</span><span data-sort>Call first</span></div><div class="r"><span></span><span></span></div></div>
+      <div class="phone" aria-hidden="true"><div class="screen"><p class="title">Team on Telegram</p><div class="msg">New lead<b data-name>Maya Lopez</b><span data-sort>Call first</span></div></div></div>
+      <ol class="labels">
+        <li style="--n:0"><button type="button"><b>Form filled in</b> <span>A new lead arrives</span></button></li>
+        <li style="--n:1"><button type="button"><b>Details checked</b> <span>Typos and bad emails caught</span></button></li>
+        <li style="--n:2"><button type="button"><b>Repeat check</b> <span>Compared with older leads</span></button></li>
+        <li style="--n:3"><button type="button"><b>Sorted</b> <span>By the rules you choose</span></button></li>
+        <li style="--n:4"><button type="button"><b>Saved</b> <span>A new row in Google Sheets</span></button></li>
+        <li style="--n:5"><button type="button"><b>Team alerted</b> <span>A message on Telegram</span></button></li>
+      </ol>
+    </div></div>
 
-<!-- A project section goes here, as <section class="wrap section" id="project"> with an h2. It picks up the page’s spacing and dividing line. -->
-
-<section class="wrap section" id="how">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><h3>You show me how leads reach you now.</h3></li>
-    <li><h3>We agree on the rules and where good leads should go.</h3></li>
-    <li><h3>I build it, you test it, and I fix what breaks.</h3></li>
-  </ol>
-</section>
-
-<!-- Photo: add <img class="photo" src="/assets/your-file.jpg" alt="Lalit" width="640" height="800"> straight after the About h2. -->
-<section class="wrap section split" id="about">
-  <h2>About</h2>
-  <div class="prose">
-    <p>I’m Lalit, and I live in Nepal. I build lead generation automations with n8n and Python, which means small systems that do the repetitive work on a lead list for you.</p>
-    <p>I’m taking on my first clients now. You’d work directly with me from the first message to the finished system.</p>
+    <div class="result" id="result">
+      <div class="io">
+        <div class="in"><p>What came in</p><b class="messy" id="in-name">maya  lopez</b><span class="messy" id="in-email">Maya@Example.COM</span><span data-need>Quote for a website</span></div>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h28M21 8l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="out"><p>What your team gets</p><b data-name>Maya Lopez</b><span data-email>maya@example.com</span><span data-need>Quote for a website</span><span class="tags"><i>New lead</i> <i data-sort>Call first</i></span></div>
+      </div>
+      <div class="after"><ul class="ticks"><li>Saved to Google Sheets</li><li>Team alerted</li></ul><p>Demo lead</p></div>
+    </div>
+    <p class="sr" id="hero-live" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="wrap section split" id="contact">
-  <div>
-    <h2>Contact me</h2>
-    <p>I reply within 24 hours. If you’d rather write an email, use this address:</p>
-    <p><a class="email" href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></p>
+<section class="band tint" id="breaks">
+  <div class="wrap jam-grid">
+    <div class="jam-head">
+      <h2>When something breaks</h2>
+      <p class="lead">Apps go down sometimes. The system should keep the lead, try again and tell you.</p>
+    </div>
+    <figure class="jam idle" id="jam">
+      <svg viewBox="0 0 520 362" role="img" aria-label="A lead on a belt, a Google Sheets screen, a safe tray and a phone">
+        <g class="shake">
+          <path d="M80 214h12v96H80z" fill="#221016"/><path d="M202 220h12v90h-12zM322 220h12v90h-12z" fill="#221016"/><path d="M432 240h14v70h-14z" fill="#221016"/>
+          <rect x="188" y="72" width="160" height="162" rx="14" fill="#221016"/>
+          <rect x="196" y="80" width="144" height="146" rx="8" fill="#fff"/><path d="M196 112V88a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v24z" fill="#0F7D47"/>
+          <text x="207" y="102" font-size="17" font-weight="720" fill="#fff">Google Sheets</text>
+          <path d="M196 150h144M196 188h144" stroke="#D9DED9" stroke-width="2"/>
+          <g fill="#221016" font-size="16"><text x="207" y="137">Tom Becker</text><text x="207" y="175">Aisha Khan</text></g>
+          <g class="j-row"><path d="M196 189h144v29a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFC83D"/><text x="207" y="213" font-size="16" font-weight="720" fill="#221016">Maya Lopez</text></g>
+          <g class="j-down"><path d="M196 112h144v106a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFE3DA"/><g class="j-no"><path d="m254 138 28 28m0-28-28 28" stroke="#C4281A" stroke-width="8" stroke-linecap="round"/><text x="268" y="203" text-anchor="middle" font-size="18" font-weight="720" fill="#8F1C11">No answer</text></g>
+            <g class="j-try"><path class="j-spin" d="M286 142a22 22 0 1 0 4 18M290 134v12h-13" fill="none" stroke="#221016" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="268" y="207" text-anchor="middle" font-size="18" font-weight="720" fill="#221016" id="jam-try">Trying again</text></g></g>
+          <path d="M256 72v-12h24v12z" fill="#221016"/><circle class="j-lamp" cx="268" cy="44" r="19" stroke="#221016" stroke-width="6"/>
+          <g class="j-phone"><rect x="374" y="60" width="130" height="188" rx="20" fill="#221016"/><rect x="382" y="68" width="114" height="172" rx="13" fill="#CFE8F5"/><path d="M382 104V81a13 13 0 0 1 13-13h88a13 13 0 0 1 13 13v23z" fill="#1D86BD"/><text x="393" y="92" font-size="16" font-weight="720" fill="#fff">Telegram</text>
+            <g class="j-msg"><path d="M388 124a10 10 0 0 1 10-10h82a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10h-92z" fill="#fff"/><g font-size="15" fill="#221016"><text x="397" y="136" font-weight="760">Fixed</text><text x="397" y="158">Sheets was</text><text x="397" y="177">down. Lead</text><text x="397" y="196">is saved.</text></g></g></g>
+        </g>
+        <rect x="-40" y="318" width="600" height="44" fill="#221016"/>
+        <path class="j-tread" d="M-40 314H600" stroke="#4A2630" stroke-width="10"/><path class="j-tread j-dash" d="M-40 314H600" stroke="#FF5A30" stroke-width="10" stroke-dasharray="6 28"/>
+        <g id="jam-rollers"></g>
+        <g class="j-card"><g class="j-tilt"><rect width="124" height="66" rx="10" fill="#fff" stroke="#221016" stroke-width="4"/><text x="13" y="28" font-size="18" font-weight="760" fill="#221016">Maya Lopez</text><rect x="12" y="37" width="78" height="21" rx="6" fill="#FFC83D"/><text x="51" y="53" text-anchor="middle" font-size="14" font-weight="720" fill="#221016">Call first</text></g></g>
+        <g class="j-tray"><path d="M10 150h12v36h128v-36h12v56a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><path d="M10 176h152v30a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><text x="86" y="203" text-anchor="middle" font-size="18" font-weight="760" fill="#221016">Safe tray</text></g>
+        <g class="j-bang"><path d="m188 236 9 17 18-7-5 19 18 7-17 9 7 18-19-5-7 18-9-17-18 7 5-19-18-7 17-9-7-18 19 5z" fill="#C4281A" transform="translate(-4 8)"/><path d="M190 262v16m0 9v1" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      </svg>
+      <figcaption>Demo with a made-up lead</figcaption>
+    </figure>
+    <button class="button needs-js" type="button" id="jam-button">Jam the belt</button>
+    <ol class="log" id="jam-log">
+      <li>Google Sheets stops answering, so the belt stops.</li>
+      <li>The lead waits in a safe tray. It isn’t lost.</li>
+      <li>The system waits and tries again. Still no answer.</li>
+      <li>It tries once more. This time the lead is saved.</li>
+      <li>You get an alert that says what broke and that it’s fixed.</li>
+    </ol>
+    <p class="sr" id="jam-live" aria-live="polite"></p>
   </div>
+</section>
 
-  <form id="contact-form" action="mailto:operonflow@gmail.com" method="post" enctype="text/plain">
-    <div class="field">
-      <label for="name">Your name</label>
-      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
-      <p class="error" id="name-error" hidden></p>
+<section class="band" id="by-hand">
+  <div class="wrap two compare">
+    <div>
+      <h2>What’s left for you to do</h2>
+      <p class="lead">The same new lead, handled by hand and handled by the system.</p>
     </div>
-    <div class="field">
-      <label for="email">Your email</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-      <p class="error" id="email-error" hidden></p>
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">By hand</th><th scope="col">With the system</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open the form email</th><td><i class="you">You</i></td><td class="belt"><span class="rider" aria-hidden="true"></span>System</td></tr>
+        <tr><th scope="row">Copy the details into a sheet</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Fix typos and check the email</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Look for repeats</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Decide who to call first</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Tell the team</th><td><i class="you">You</i></td><td class="belt last">System</td></tr>
+        <tr><th scope="row">Call the lead</th><td><i class="you">You</i></td><td><i class="you">You</i></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band tint" id="systems">
+  <div class="wrap">
+    <h2>What I can set up</h2>
+    <p class="lead">Three systems, on their own or together. The examples are demos with <span class="nb">made-up</span> leads.</p>
+
+    <article class="system">
+      <div>
+        <h3>New lead handling</h3>
+        <p>Every new lead is checked, compared with older ones and sorted by your rules, so your team knows who to call first.</p>
+        <button class="button line needs-js" type="button" id="sort-button">Sort the next lead</button>
+      </div>
+      <div class="stage sorter" id="sorter">
+        <div class="queue" id="queue"><p class="lead-card" id="next-lead">Needs help this week</p></div>
+        <div class="bins">
+          <div class="bin" data-bin="0"><h4>Call first</h4><p class="lead-card">Quote for a website</p></div>
+          <div class="bin" data-bin="1"><h4>Later</h4><p class="lead-card">Asking about prices</p></div>
+          <div class="bin" data-bin="2"><h4>Not a fit</h4><p class="lead-card">Selling us ads</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="system">
+      <div>
+        <h3>List cleanup</h3>
+        <p>Repeats and broken emails are taken out, names are tidied, and every lead that’s removed comes with a reason.</p>
+        <button class="button line needs-js" type="button" id="clean-button">Clean the list</button>
+      </div>
+      <div class="stage cleaner clean" id="cleaner">
+        <ul>
+          <li><b>Emma Carter</b><span>emma@example.com</span></li>
+          <li class="fix"><b data-messy="liam  turner" data-tidy="Liam Turner">Liam Turner</b><span data-messy="Liam@Example.COM" data-tidy="liam@example.com">liam@example.com</span><em>Tidied</em></li>
+          <li class="out"><b>EMMA CARTER</b><span>Emma@Example.com</span><em>Repeat</em></li>
+          <li><b>Noah Patel</b><span>noah@example.com</span></li>
+          <li class="out"><b>Lucas Gray</b><span>lucas@</span><em>Broken email</em></li>
+        </ul>
+        <p class="sum" id="clean-sum">5 leads in, 3 kept, 2 removed</p>
+      </div>
+    </article>
+
+    <article class="system">
+      <div>
+        <h3>Form to Sheets and Telegram</h3>
+        <p>Someone fills in your form. A new row appears in your Google Sheet and your team gets a message on Telegram.</p>
+        <button class="button line needs-js" type="button" id="link-button">Send the form</button>
+      </div>
+      <div class="stage linker sent" id="linker">
+        <div class="mini form-mini"><h4>Your form</h4><p>Sofia Rossi</p><p>sofia@example.com</p><p class="mini-send">Send</p></div>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="mini-pair">
+          <div class="mini sheet-mini"><h4>Google Sheets</h4><p>Tom Becker</p><p class="arrives">Sofia Rossi</p></div>
+          <div class="mini chat-mini"><h4>Telegram</h4><p class="arrives">New lead: Sofia Rossi</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="real-build">
+  <div class="wrap">
+    <h2>A real build: cleaning a list of 50 test leads</h2>
+    <p class="lead">This one isn’t a demo. It’s a workflow I built in n8n with a Python step. I ran it on 50 test leads: 34 came out clean, and 16 were removed with a reason for each.</p>
+
+    <div class="counts" role="img" aria-label="34 clean leads. 16 removed: 6 repeats, 7 broken emails and 3 with no email.">
+      <div class="count ok"><p><b>34</b> clean</p><div data-squares="34"></div></div>
+      <div class="count"><p><b>7</b> broken emails</p><div data-squares="7"></div></div>
+      <div class="count"><p><b>6</b> repeats</p><div data-squares="6"></div></div>
+      <div class="count"><p><b>3</b> no email</p><div data-squares="3"></div></div>
     </div>
-    <div class="field">
-      <label for="message">How do you handle new leads now?</label>
-      <textarea id="message" name="message" rows="4" maxlength="4000" required></textarea>
-      <p class="error" id="message-error" hidden></p>
+
+    <figure class="shot main">
+      <a href="/assets/workflow.webp" data-zoom="The workflow in n8n"><img src="/assets/workflow.webp" width="1160" height="442" loading="lazy" alt="The n8n workflow after a run: 50 rows read from a Google Sheet, a Python step, then a check that sends 34 rows to one sheet and 16 to another."><span class="zoom-tag">Zoom in</span></a>
+      <figcaption>The workflow reads the list from Google Sheets, checks every row with Python, then saves the clean leads in one sheet and the removed ones in another.</figcaption>
+    </figure>
+    <div class="shots">
+      <figure class="shot" style="--w:1.32"><a href="/assets/leads-before.webp" data-zoom="Before: part of the test list"><img src="/assets/leads-before.webp" width="746" height="565" loading="lazy" alt="Part of the test list before cleaning, with repeats, uneven capitals and missing or broken emails."><span class="zoom-tag">Zoom in</span></a><figcaption>Before: part of the test list</figcaption></figure>
+      <figure class="shot" style="--w:1.087"><a href="/assets/leads-after.webp" data-zoom="After: part of the clean list"><img src="/assets/leads-after.webp" width="614" height="565" loading="lazy" alt="Part of the clean list, with tidy names and lowercase emails."><span class="zoom-tag">Zoom in</span></a><figcaption>After: part of the clean list</figcaption></figure>
+      <figure class="shot last" style="--w:2.145"><a href="/assets/leads-removed.webp" data-zoom="Removed: all 16 leads, with the reason"><img src="/assets/leads-removed.webp" width="1152" height="537" loading="lazy" alt="The 16 removed leads, each marked duplicate, invalid email or missing email."><span class="zoom-tag">Zoom in</span></a><figcaption>Removed: all 16 leads, with the reason</figcaption></figure>
     </div>
-    <div class="trap" aria-hidden="true">
-      <label for="leave-blank">Leave this empty</label>
-      <input id="leave-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off">
+    <p class="small">These are test leads. I’ve covered the email addresses so they can’t be used.</p>
+  </div>
+</section>
+
+<section class="band tint" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>You show me how leads reach you now.</h3></li>
+      <li><h3>We agree on the rules and where good leads should go.</h3></li>
+      <li><h3>I build it, you test it, and I fix what breaks.</h3></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <!-- Photo: save it as assets/photo.jpg (portrait, about 800 by 1000), then replace the whole <div class="here"> below with
+         <img class="photo" src="/assets/photo.jpg" width="800" height="1000" alt="Lalit"> -->
+    <div class="here"><p>Nepal</p><p class="clock" id="clock">UTC+5:45</p><p id="clock-note">My time zone</p></div>
+    <div>
+      <h2>About</h2>
+      <p>I’m Lalit, and I live in Nepal. I build lead generation automations with n8n and Python, which means small systems that do the repetitive work on your new leads.</p>
+      <p>I’m taking on my first clients now. You’d work directly with me from the first message to the finished system.</p>
     </div>
-    <button class="button" type="submit">Send message</button>
-    <div id="form-status" class="status" role="status" tabindex="-1"></div>
-  </form>
+  </div>
+</section>
+
+<section class="band tint" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Contact me</h2>
+      <p class="lead">I reply within 24 hours. If you’d rather write an email, use this address:</p>
+      <p><a class="email" href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></p>
+    </div>
+
+    <form id="contact-form" action="mailto:operonflow@gmail.com" method="post" enctype="text/plain">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <p class="error" id="name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <p class="error" id="email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="message">How do you handle new leads now?</label>
+        <textarea id="message" name="message" rows="4" maxlength="4000" required></textarea>
+        <p class="error" id="message-error" hidden></p>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="leave-blank">Leave this empty</label>
+        <input id="leave-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="button" type="submit">Send message</button>
+      <div id="form-status" class="status" role="status" tabindex="-1"></div>
+    </form>
+  </div>
 </section>
 
 </main>
 
-<footer class="wrap foot">
-  <p>© 2026 Lalit, Nepal</p>
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Lalit, Nepal</p><a href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></div>
 </footer>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-bar"><p id="zoom-title"></p><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-close">Close</button></div>
+  <div class="zoom-pane" id="zoom-pane"><img id="zoom-img" alt=""></div>
+</dialog>
 </body>
 </html>
