@@ -1,824 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lalit | Lead systems for small businesses and marketing agencies</title>
+<meta name="description" content="Stop copying leads by hand. I build the system that checks, sorts and saves every new lead, then tells your team. For small businesses and marketing agencies.">
+<link rel="canonical" href="https://operonflow.software/">
+<meta name="theme-color" content="#FF5A30">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
-<!-- ============================================================= -->
-<!-- SEO — UPDATE [YOUR NAME] AND [YOUR WEBSITE URL] BELOW          -->
-<!-- ============================================================= -->
-<title>Lalit | AI Automation Specialist</title>
-<meta name="description" content="AI Automation Specialist building intelligent workflows, AI agents, n8n automations, API integrations, data pipelines, and RAG systems.">
-<meta name="keywords" content="AI automation, n8n, AI agents, LLM, RAG, web scraping, API integration, data pipelines, workflow automation, business process automation">
-<link rel="canonical" href="https://operonflow.software">
-<!-- FAVICON PLACEHOLDER — REPLACE href WITH YOUR FAVICON -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lalit | AI Automation Specialist">
-<meta property="og:description" content="AI Automation Specialist building intelligent workflows, AI agents, n8n automations, API integrations, data pipelines, and RAG systems.">
-<meta property="og:url" content="https://operonflow.software">
-<!-- Twitter / X -->
+<meta property="og:site_name" content="Lalit">
+<meta property="og:url" content="https://operonflow.software/">
+<meta property="og:title" content="Stop copying leads by hand.">
+<meta property="og:description" content="I build the system that checks, sorts and saves every new lead, then tells your team.">
+<meta property="og:image" content="https://operonflow.software/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Stop copying leads by hand, above a drawing of a machine that checks, sorts and saves a lead.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lalit | AI Automation Specialist">
-<meta name="twitter:description" content="AI Automation Specialist building intelligent workflows, AI agents, n8n automations, API integrations, data pipelines, and RAG systems.">
-<!-- JSON-LD Structured Data — UPDATE PLACEHOLDERS -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Lalit",
-  "jobTitle": "AI Automation Specialist",
-  "url": "https://operonflow.software",
-  "email": "mailto:operonflow@gmail.com",
-  "address": { "@type": "PostalAddress", "addressCountry": "Nepal" },
-  "knowsAbout": ["AI Automation", "n8n", "AI Agents", "LLM Integration", "RAG Systems", "Web Scraping", "API Integration", "Data Pipelines"]
-}
-</script>
 
-<!-- CDN Resources -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-<!-- ============================================================= -->
-<!-- PERSONAL INFORMATION AND SITE CONFIGURATION — UPDATE THESE VALUES -->
-<!-- Replace every [BRACKETED] placeholder. Values left as          -->
-<!-- placeholders are detected and handled gracefully by the site.  -->
-<!-- ============================================================= -->
-<script>
-  window.SITE_CONFIG = {
-    name: "Lalit",
-    location: "Nepal",
-    timezone: "GMT+5:45",
-    availabilityNote: "Based in Nepal (GMT+5:45) · Available for remote projects worldwide",
-    email: "operonflow@gmail.com",
-    githubUrl: "[YOUR GITHUB URL]",
-    linkedinUrl: "[YOUR LINKEDIN URL]",
-    xUrl: "[YOUR X URL]",
-    fiverrUrl: "[YOUR FIVERR URL]",
-    profilePhotoUrl: "[YOUR PROFILE PHOTO URL]",
-    calendlyUrl: "[YOUR CALENDLY URL OR BOOKING LINK]",
-    websiteUrl: "https://operonflow.software"
-  };
-
-  <!-- PASTE YOUR N8N WEBHOOK POST URL HERE -->
-  // Paste your n8n webhook POST URL between the quotes below.
-  // If left empty AND your email is configured above, the form
-  // falls back to opening the visitor's email client (mailto).
-  window.N8N_WEBHOOK_URL = "https://operonflow.tech/webhook-test/0bc6ae4f-1953-490a-b0cb-c868c54761a1";
-</script>
-
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background-color: #020617; }
-  .grid-bg {
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16,185,129,0.08), transparent),
-      radial-gradient(ellipse 60% 40% at 90% 60%, rgba(6,182,212,0.05), transparent),
-      linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  }
-  .glass { background: rgba(15,23,42,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .grad-text { background: linear-gradient(90deg, #10b981, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .grad-btn { background: linear-gradient(90deg, #10b981, #06b6d4); transition: box-shadow .3s, transform .3s; }
-  .grad-btn:hover { box-shadow: 0 0 28px rgba(16,185,129,0.45); transform: translateY(-2px); }
-  .card-lift { transition: transform .3s, border-color .3s, box-shadow .3s; }
-  .card-lift:hover { transform: translateY(-4px); border-color: rgba(16,185,129,0.4); box-shadow: 0 8px 32px rgba(6,182,212,0.12); }
-  .node-pulse { animation: nodepulse 2.4s ease-in-out infinite; }
-  @keyframes nodepulse { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.25);} 50% { box-shadow: 0 0 16px 3px rgba(16,185,129,0.25);} }
-  .status-dot { animation: dotpulse 2s ease-in-out infinite; }
-  @keyframes dotpulse { 0%,100% { opacity: 1;} 50% { opacity: .45;} }
-  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
-  input[type=range] { accent-color: #10b981; }
-  :focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    .fade-up { opacity: 1; transform: none; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..850&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<!-- Marks that scripts work. If demo.js can't load, the page goes back to its plain version with all text showing. -->
+<script>document.documentElement.className = 'js';</script>
+<script src="/demo.js" defer onerror="document.documentElement.className = ''"></script>
+<script src="/contact.js" defer></script>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body class="bg-slate-950 text-slate-300 antialiased grid-bg overflow-x-hidden" x-data="siteApp()" x-init="init()" :class="modal ? 'overflow-hidden' : ''" @keydown.escape.window="closeModal()">
-
-<!-- ================= NAVIGATION ================= -->
-<header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3" x-data="{ open: false }">
-  <nav class="max-w-6xl mx-auto glass rounded-2xl border transition-all duration-300" :class="scrolled ? 'border-slate-700 shadow-lg shadow-emerald-500/5' : 'border-slate-800'" aria-label="Main navigation">
-    <div class="flex items-center justify-between px-4 sm:px-6 py-3">
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-9 h-9 rounded-xl grad-btn flex items-center justify-center text-slate-950 font-extrabold text-sm" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
-        <span class="flex flex-col leading-tight">
-          <span class="font-bold text-white text-sm sm:text-base" x-text="cfg.name">[YOUR NAME]</span>
-          <span class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot" aria-hidden="true"></span>
-            Available for AI Automation Projects
-          </span>
-        </span>
-      </a>
-      <ul class="hidden lg:flex items-center gap-6 text-sm font-medium">
-        <li><a href="#about" class="hover:text-emerald-400 transition-colors">About</a></li>
-        <li><a href="#services" class="hover:text-emerald-400 transition-colors">Services</a></li>
-        <li><a href="#tech-stack" class="hover:text-emerald-400 transition-colors">Tech Stack</a></li>
-        <li><a href="#case-studies" class="hover:text-emerald-400 transition-colors">Case Studies</a></li>
-        <li><a href="#process" class="hover:text-emerald-400 transition-colors">Process</a></li>
-        <li><a href="#roi-calculator" class="hover:text-emerald-400 transition-colors">ROI Calculator</a></li>
-        <li><a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a></li>
-      </ul>
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden lg:inline-flex grad-btn text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-xl">Start a Project</a>
-        <button class="lg:hidden w-10 h-10 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-white" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
-          <i class="fa-solid" :class="open ? 'fa-xmark' : 'fa-bars'" aria-hidden="true"></i>
-        </button>
-      </div>
-    </div>
-    <div id="mobile-menu" class="lg:hidden px-4 pb-4" x-show="open" x-transition.opacity.duration.200ms x-cloak>
-      <ul class="flex flex-col gap-1 text-sm font-medium border-t border-slate-800 pt-3">
-        <li><a href="#about" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">About</a></li>
-        <li><a href="#services" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">Services</a></li>
-        <li><a href="#tech-stack" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">Tech Stack</a></li>
-        <li><a href="#case-studies" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">Case Studies</a></li>
-        <li><a href="#process" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">Process</a></li>
-        <li><a href="#roi-calculator" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">ROI Calculator</a></li>
-        <li><a href="#contact" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400" @click="open = false">Contact</a></li>
-        <li class="pt-2"><a href="#contact" class="grad-btn block text-center text-slate-950 font-semibold px-5 py-3 rounded-xl" @click="open = false">Start a Project</a></li>
-      </ul>
-    </div>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="/">Lalit</a>
+    <nav aria-label="Main">
+      <a class="wide" href="#how">How it works</a>
+      <a href="#real-build">Real build</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- ================= HERO ================= -->
-<section class="pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6">
-  <div class="max-w-6xl mx-auto">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
-      <div class="fade-up">
-        <span class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-full px-4 py-1.5 mb-4">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot" aria-hidden="true"></span>
-          Available for AI Automation Projects
-        </span>
-        <!-- AVAILABILITY / TIMEZONE LINE -->
-        <p class="text-xs text-slate-500 mb-5"><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5" aria-hidden="true"></i><span x-text="cfg.availabilityNote">Based in Nepal (GMT+5:45) · Available for remote projects worldwide</span></p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-6">
-          I Build <span class="grad-text">AI Automation Systems</span> That Eliminate Repetitive Work.
-        </h1>
-        <p class="text-base sm:text-lg text-slate-400 leading-relaxed mb-4">
-          I design and build intelligent automation systems that connect your tools, automate repetitive processes, and turn manual workflows into scalable AI-powered operations.
-        </p>
-        <p class="text-sm text-slate-500 mb-8">
-          From <strong class="text-slate-300">n8n</strong> workflows and <strong class="text-slate-300">Python</strong> pipelines to <strong class="text-slate-300">LLMs</strong>, <strong class="text-slate-300">AI agents</strong>, <strong class="text-slate-300">APIs</strong>, <strong class="text-slate-300">web scraping</strong>, <strong class="text-slate-300">RAG</strong>, and <strong class="text-slate-300">cloud infrastructure</strong>.
-        </p>
-        <div class="flex flex-wrap gap-3 mb-8">
-          <a href="#contact" class="grad-btn text-slate-950 font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base">Start an Automation Project</a>
-          <a href="#case-studies" class="border border-slate-700 hover:border-emerald-500/50 bg-slate-900/50 text-white font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base transition-colors">Explore My Work</a>
-          <a :href="cfg.calendlyUrl" x-show="isConfigured(cfg.calendlyUrl)" x-cloak target="_blank" rel="noopener" class="border border-slate-800 hover:border-cyan-500/50 text-slate-300 font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base transition-colors"><i class="fa-regular fa-calendar mr-2" aria-hidden="true"></i>Book a Call</a>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium tracking-wide">n8n · Python · OpenAI · Claude · APIs · RAG · AWS</p>
-      </div>
-
-      <!-- HERO VISUAL: AI automation architecture -->
-      <div class="fade-up" aria-hidden="true">
-        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-6 backdrop-blur">
-          <div class="flex items-center gap-2 mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/60"></span>
-            <span class="ml-3 text-xs text-slate-500 font-mono">automation-pipeline.workflow</span>
-          </div>
-          <div class="space-y-3">
-            <div class="node-pulse bg-slate-900 border border-emerald-500/30 rounded-xl px-4 py-3 flex items-center gap-3">
-              <i class="fa-solid fa-tower-broadcast text-emerald-400"></i>
-              <div class="min-w-0"><p class="text-white text-sm font-semibold truncate">Trigger</p><p class="text-xs text-slate-500 truncate">Webhook · Gmail · Schedule</p></div>
-            </div>
-            <div class="pl-6 text-slate-600"><i class="fa-solid fa-arrow-down"></i></div>
-            <div class="flex items-center gap-3">
-              <div class="flex-1 min-w-0 bg-slate-900 border border-cyan-500/30 rounded-xl px-4 py-3 flex items-center gap-3">
-                <i class="fa-solid fa-robot text-cyan-400"></i>
-                <div class="min-w-0"><p class="text-white text-sm font-semibold truncate">AI Agent</p><p class="text-xs text-slate-500 truncate">LLM · Intent Classification</p></div>
-              </div>
-              <div class="hidden sm:flex flex-1 min-w-0 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 items-center gap-3">
-                <i class="fa-solid fa-database text-emerald-400"></i>
-                <div class="min-w-0"><p class="text-white text-sm font-semibold truncate">Data Processing</p><p class="text-xs text-slate-500 truncate">Vector DB · Enrichment</p></div>
-              </div>
-            </div>
-            <div class="pl-6 text-slate-600"><i class="fa-solid fa-arrow-down"></i></div>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex items-center gap-3">
-              <i class="fa-solid fa-code-branch text-cyan-400"></i>
-              <div class="min-w-0"><p class="text-white text-sm font-semibold truncate">Decision</p><p class="text-xs text-slate-500 truncate">Route · Escalate · Approve</p></div>
-            </div>
-            <div class="pl-6 text-slate-600"><i class="fa-solid fa-arrow-down"></i></div>
-            <div class="grid grid-cols-3 gap-3">
-              <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-3 text-center">
-                <i class="fa-brands fa-slack text-emerald-400 mb-1 block"></i><p class="text-[11px] text-slate-400">Slack</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-3 text-center">
-                <i class="fa-solid fa-envelope text-cyan-400 mb-1 block"></i><p class="text-[11px] text-slate-400">Gmail</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-3 text-center">
-                <i class="fa-solid fa-address-book text-emerald-400 mb-1 block"></i><p class="text-[11px] text-slate-400">CRM</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= VALUE / CAPABILITIES ================= -->
-<section class="py-14 px-4 sm:px-6 border-y border-slate-800/60 bg-slate-900/30" aria-label="Automation capabilities">
-  <div class="max-w-6xl mx-auto">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
-      <div class="text-center"><p class="text-3xl font-extrabold grad-text mb-1">24/7</p><p class="text-sm text-slate-400">Automated execution</p></div>
-      <div class="text-center"><p class="text-3xl font-extrabold grad-text mb-1">1 Workflow</p><p class="text-sm text-slate-400">Multiple tools connected</p></div>
-      <div class="text-center"><p class="text-3xl font-extrabold grad-text mb-1">AI-Powered</p><p class="text-sm text-slate-400">Intelligent decision making</p></div>
-      <div class="text-center"><p class="text-3xl font-extrabold grad-text mb-1">Scalable</p><p class="text-sm text-slate-400">Built to grow with your business</p></div>
-    </div>
-    <p class="text-center text-xs text-slate-600 mt-6">These describe what automation systems are capable of — not guaranteed results for any specific business.</p>
-  </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section id="about" class="py-20 sm:py-28 px-4 sm:px-6">
-  <div class="max-w-5xl mx-auto grid md:grid-cols-[auto,1fr] gap-10 items-center fade-up">
-    <div class="mx-auto">
-      <template x-if="isConfigured(cfg.profilePhotoUrl)">
-        <img :src="cfg.profilePhotoUrl" :alt="'Portrait of ' + cfg.name" loading="lazy" width="192" height="192" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-2 border-emerald-500/40 shadow-lg shadow-emerald-500/10">
-      </template>
-      <template x-if="!isConfigured(cfg.profilePhotoUrl)">
-        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center" role="img" aria-label="Profile photo placeholder">
-          <i class="fa-solid fa-user text-5xl text-slate-600" aria-hidden="true"></i>
-        </div>
-      </template>
-    </div>
+<section class="hero" id="hero">
+  <div class="wrap intro" id="intro">
     <div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-5">About Me</h2>
-      <p class="text-slate-400 leading-relaxed mb-4">
-        I'm an <strong class="text-white">AI Automation Specialist</strong> focused on building practical systems that solve real business problems. I don't just use AI tools — I design, build, integrate, and deploy complete automation systems that remove repetitive work from your team's day.
-      </p>
-      <p class="text-slate-400 leading-relaxed mb-4">
-        My work combines <strong class="text-slate-200">automation engineering</strong>, <strong class="text-slate-200">AI/LLM integration</strong>, <strong class="text-slate-200">workflow orchestration</strong>, <strong class="text-slate-200">APIs</strong>, <strong class="text-slate-200">data processing</strong>, and <strong class="text-slate-200">cloud technologies</strong> into reliable systems tailored to how your business actually operates.
-      </p>
-      <!-- HONEST SOCIAL PROOF NOTE -->
-      <p class="text-sm text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 mb-6">
-        <i class="fa-solid fa-seedling mr-2" aria-hidden="true"></i>I'm currently building my client portfolio — early clients get my full focus and priority attention.
-      </p>
-      <a href="#contact" class="grad-btn inline-block text-slate-950 font-semibold px-6 py-3 rounded-xl text-sm">Let's Build Something</a>
+      <h1>Stop copying leads by hand.</h1>
+      <p class="sub">I build the system that checks, sorts and saves every new lead, then tells your team.</p>
     </div>
+    <form class="try needs-js" id="try" autocomplete="off">
+      <label for="who">Run it with your name</label>
+      <div class="try-row"><input id="who" maxlength="24" placeholder="Your name" spellcheck="false"><button class="button dark" type="submit">Send a test lead</button></div>
+      <div class="try-foot"><p>This is a demo. Nothing you type is sent or saved.</p><button class="quiet" type="button" id="pause">Pause</button></div>
+    </form>
   </div>
-</section>
 
-<!-- ================= WHAT I AUTOMATE ================= -->
-<section class="py-20 px-4 sm:px-6 bg-slate-900/30 border-y border-slate-800/60">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">What I Automate</h2>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 fade-up">If a process is repetitive, rule-based, or data-heavy — it can probably be automated.</p>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-headset text-2xl text-emerald-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">Customer Support</h3><p class="text-sm text-slate-400">AI-assisted triage, intent classification, knowledge retrieval, and drafted responses with human oversight.</p></div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-magnet text-2xl text-cyan-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">Lead Generation</h3><p class="text-sm text-slate-400">Automated lead capture, enrichment, qualification, and routing into your CRM and sales channels.</p></div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-keyboard text-2xl text-emerald-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">Data Entry & Processing</h3><p class="text-sm text-slate-400">Extract, validate, transform, and sync data between systems — without manual copy-paste.</p></div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-spider text-2xl text-cyan-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">Web Scraping & Data Pipelines</h3><p class="text-sm text-slate-400">Structured data collection, cleaning, and delivery pipelines that keep your datasets fresh.</p></div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-robot text-2xl text-emerald-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">AI Agents</h3><p class="text-sm text-slate-400">Autonomous and semi-autonomous agents that reason, use tools, and complete multi-step tasks.</p></div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6"><i class="fa-solid fa-diagram-project text-2xl text-cyan-400 mb-4" aria-hidden="true"></i><h3 class="text-white font-bold mb-2">Internal Business Workflows</h3><p class="text-sm text-slate-400">Approvals, reporting, notifications, and operations glue between the tools your team already uses.</p></div>
+  <div class="machine s1 s2 s3 s4 s5 s6 at6 done" id="machine" role="region" aria-label="Demo of a lead moving through the system">
+    <div class="now" id="now" aria-hidden="true">
+      <p><b id="now-count">Step 6 of 6</b><span id="now-name">Team alerted</span></p>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<!-- SERVICES — EDIT SERVICE OFFERINGS HERE -->
-<section id="services" class="py-20 sm:py-28 px-4 sm:px-6">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">Services</h2>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 fade-up">End-to-end automation engineering — from a single workflow to a complete AI-powered system.</p>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-gears text-2xl text-emerald-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">AI Workflow Automation</h3>
-        <p class="text-sm text-slate-400 mb-3">Intelligent workflows that combine business logic with AI decision-making to handle end-to-end processes.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> Incoming documents classified by an LLM, routed for approval, and filed automatically.</p>
-      </div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-brain text-2xl text-cyan-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">AI Agents & LLM Systems</h3>
-        <p class="text-sm text-slate-400 mb-3">Custom agents built on OpenAI, Claude, and other LLM APIs that reason, use tools, and take action.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> A research agent that gathers data, summarizes findings, and posts a briefing to Slack.</p>
-      </div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-circle-nodes text-2xl text-emerald-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">n8n Automation Development</h3>
-        <p class="text-sm text-slate-400 mb-3">Production-grade n8n workflows with error handling, retries, logging, and clean architecture.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> A multi-branch n8n workflow syncing orders between an e-commerce platform, sheets, and email.</p>
-      </div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-spider text-2xl text-cyan-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">Web Scraping & Data Pipelines</h3>
-        <p class="text-sm text-slate-400 mb-3">Python-based scrapers and ETL pipelines that collect, clean, and deliver structured data reliably.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> Daily competitor pricing collected, normalized, and delivered to a dashboard.</p>
-      </div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-plug text-2xl text-emerald-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">API & SaaS Integrations</h3>
-        <p class="text-sm text-slate-400 mb-3">Connect the tools you already use — CRMs, email, sheets, databases — with REST APIs, OAuth, and webhooks.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> New CRM deals automatically create invoices, folders, and kickoff notifications.</p>
-      </div>
-      <div class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
-        <i class="fa-solid fa-book-open text-2xl text-cyan-400 mb-4" aria-hidden="true"></i>
-        <h3 class="text-white font-bold mb-2">RAG & Knowledge Systems</h3>
-        <p class="text-sm text-slate-400 mb-3">Retrieval-augmented generation systems that let AI answer questions from your own documentation and data.</p>
-        <p class="text-xs text-slate-500"><span class="text-emerald-400 font-semibold">Example:</span> An internal assistant that answers policy questions from your company wiki with citations.</p>
-      </div>
-    </div>
-    <div class="text-center mt-10 fade-up">
-      <a href="#contact" class="grad-btn inline-block text-slate-950 font-semibold px-6 py-3 rounded-xl text-sm">Start an Automation Project</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TECH STACK ================= -->
-<!-- TECH STACK — EDIT TECHNOLOGIES HERE -->
-<section id="tech-stack" class="py-20 px-4 sm:px-6 bg-slate-900/30 border-y border-slate-800/60">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">Tech Stack</h2>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 fade-up">The tools and technologies I work with to build automation systems.</p>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <template x-for="cat in techStack" :key="cat.name">
-        <div class="fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6 visible">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4" x-text="cat.name"></h3>
-          <ul class="space-y-3">
-            <template x-for="t in cat.items" :key="t.name">
-              <li class="flex items-start gap-3 rounded-lg p-2 -m-2 transition-shadow duration-300 hover:shadow-[0_0_16px_rgba(16,185,129,0.15)] hover:bg-slate-800/40">
-                <i :class="t.icon + ' text-cyan-400 mt-0.5 w-5 text-center'" aria-hidden="true"></i>
-                <div><p class="text-sm font-semibold text-white" x-text="t.name"></p><p class="text-xs text-slate-500" x-text="t.desc"></p></div>
-              </li>
-            </template>
-          </ul>
-        </div>
-      </template>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CASE STUDIES ================= -->
-<!-- CASE STUDIES — CONCEPT PROJECTS / REPLACE WITH REAL PROJECTS WHEN AVAILABLE -->
-<section id="case-studies" class="py-20 sm:py-28 px-4 sm:px-6">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">Case Studies</h2>
-    <!-- HONESTY BANNER — REMOVE WHEN REAL CLIENT CASE STUDIES ARE ADDED -->
-    <div class="fade-up max-w-2xl mx-auto text-center bg-cyan-500/10 border border-cyan-500/25 rounded-xl px-5 py-3 mb-10">
-      <p class="text-sm text-cyan-200 font-semibold"><i class="fa-solid fa-circle-info mr-2" aria-hidden="true"></i>These are example concept builds — real client case studies coming soon.</p>
-      <p class="text-xs text-cyan-300/70 mt-1">Each design below shows how I architect automation systems. None are presented as completed client work.</p>
-    </div>
-    <div class="grid lg:grid-cols-3 gap-6">
-
-      <!-- CASE STUDY 1 — CONCEPT PROJECT / REPLACE WITH REAL PROJECT -->
-      <article class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
-        <div class="bg-cyan-500/15 border-b border-cyan-500/25 px-6 py-2.5">
-          <p class="text-xs font-extrabold uppercase tracking-widest text-cyan-300"><i class="fa-solid fa-flask mr-1.5" aria-hidden="true"></i>Concept Project — Not Client Work</p>
-        </div>
-        <div class="p-6 flex flex-col flex-1">
-          <h3 class="text-lg font-bold text-white mb-3">Autonomous AI Customer Support Agent</h3>
-          <p class="text-sm text-slate-400 mb-2"><span class="text-emerald-400 font-semibold">Problem:</span> Support requests require manual classification and repetitive responses.</p>
-          <p class="text-sm text-slate-400 mb-4"><span class="text-emerald-400 font-semibold">Solution:</span> An AI workflow receives support requests, classifies intent, retrieves relevant knowledge, generates responses, and escalates complex cases.</p>
-          <p class="text-xs text-slate-500 font-mono mb-4 leading-relaxed">Incoming Email → Webhook / Trigger → LLM Intent Classifier → Vector Knowledge Search → AI Response → Human Approval → Gmail Reply</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">n8n</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">OpenAI</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Vector Search</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Gmail</span>
-          </div>
-          <p class="text-xs text-emerald-300/80 mb-5"><i class="fa-solid fa-bullseye mr-1" aria-hidden="true"></i>Designed to reduce repetitive support handling</p>
-          <button class="mt-auto border border-slate-700 hover:border-emerald-500/50 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" @click="openModal(1)">View Workflow Logic</button>
-        </div>
-      </article>
-      <!-- END CASE STUDY 1 -->
-
-      <!-- CASE STUDY 2 — AUTOMATION PROTOTYPE / REPLACE WITH REAL PROJECT -->
-      <article class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
-        <div class="bg-emerald-500/15 border-b border-emerald-500/25 px-6 py-2.5">
-          <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-300"><i class="fa-solid fa-flask mr-1.5" aria-hidden="true"></i>Automation Prototype — Not Client Work</p>
-        </div>
-        <div class="p-6 flex flex-col flex-1">
-          <h3 class="text-lg font-bold text-white mb-3">Automated B2B Lead Enrichment & Data Pipeline</h3>
-          <p class="text-sm text-slate-400 mb-2"><span class="text-emerald-400 font-semibold">Problem:</span> Sales teams spend time manually collecting and organizing lead information.</p>
-          <p class="text-sm text-slate-400 mb-4"><span class="text-emerald-400 font-semibold">Solution:</span> A workflow collects leads, enriches data, validates information, structures records, and sends qualified leads to the appropriate channel.</p>
-          <p class="text-xs text-slate-500 font-mono mb-4 leading-relaxed">Lead Source → Python Scraper → Data Cleaning → Enrichment → Lead Qualification → Google Sheets → Slack Alert</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Python</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">n8n</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Slack</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Google Sheets</span>
-          </div>
-          <p class="text-xs text-emerald-300/80 mb-5"><i class="fa-solid fa-bullseye mr-1" aria-hidden="true"></i>Designed to automate repetitive lead research</p>
-          <button class="mt-auto border border-slate-700 hover:border-emerald-500/50 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" @click="openModal(2)">View Workflow Logic</button>
-        </div>
-      </article>
-      <!-- END CASE STUDY 2 -->
-
-      <!-- CASE STUDY 3 — PROOF OF CONCEPT / REPLACE WITH REAL PROJECT -->
-      <article class="card-lift fade-up bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
-        <div class="bg-cyan-500/15 border-b border-cyan-500/25 px-6 py-2.5">
-          <p class="text-xs font-extrabold uppercase tracking-widest text-cyan-300"><i class="fa-solid fa-flask mr-1.5" aria-hidden="true"></i>Proof of Concept — Not Client Work</p>
-        </div>
-        <div class="p-6 flex flex-col flex-1">
-          <h3 class="text-lg font-bold text-white mb-3">Enterprise RAG Knowledge Base Sync</h3>
-          <p class="text-sm text-slate-400 mb-2"><span class="text-emerald-400 font-semibold">Problem:</span> Company knowledge becomes outdated across multiple systems.</p>
-          <p class="text-sm text-slate-400 mb-4"><span class="text-emerald-400 font-semibold">Solution:</span> A synchronization pipeline retrieves updated documentation, processes content, generates embeddings, and updates a vector database for AI retrieval.</p>
-          <p class="text-xs text-slate-500 font-mono mb-4 leading-relaxed">Notion → API Sync → Document Processing → Embedding Generation → Pinecone → RAG Retrieval → AI Assistant</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">FastAPI</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Pinecone</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">Notion API</span>
-            <span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">LLM</span>
-          </div>
-          <p class="text-xs text-emerald-300/80 mb-5"><i class="fa-solid fa-bullseye mr-1" aria-hidden="true"></i>Designed for continuously updated AI knowledge systems</p>
-          <button class="mt-auto border border-slate-700 hover:border-emerald-500/50 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" @click="openModal(3)">View Workflow Logic</button>
-        </div>
-      </article>
-      <!-- END CASE STUDY 3 -->
-
-    </div>
-    <div class="text-center mt-10 fade-up">
-      <a href="#contact" class="text-emerald-400 hover:text-emerald-300 font-semibold text-sm">Want a system like these built for your business? Let's Automate This <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- CASE STUDY MODALS -->
-<template x-for="cs in caseStudies" :key="cs.id">
-  <div x-show="modal === cs.id" x-cloak x-transition.opacity.duration.200ms class="fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" :aria-label="cs.title" @click.self="closeModal()">
-    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" @click="closeModal()" aria-hidden="true"></div>
-    <div class="relative glass border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8">
-      <button class="absolute top-4 right-4 w-10 h-10 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:text-white flex items-center justify-center" @click="closeModal()" aria-label="Close dialog">
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
-      <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 rounded-full px-3 py-1 mb-4" x-text="cs.label + ' — Not Client Work'"></span>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-4 pr-10" x-text="cs.title"></h3>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-1">Problem</h4>
-      <p class="text-sm text-slate-400 mb-4" x-text="cs.problem"></p>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-1">Solution</h4>
-      <p class="text-sm text-slate-400 mb-4" x-text="cs.solution"></p>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-1">Architecture</h4>
-      <p class="text-xs text-slate-500 font-mono mb-4 leading-relaxed" x-text="cs.architecture"></p>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-2">Workflow Steps</h4>
-      <ol class="list-decimal list-inside text-sm text-slate-400 space-y-1 mb-4">
-        <template x-for="(step, i) in cs.steps" :key="i"><li x-text="step"></li></template>
+    <div class="view"><div class="world">
+      <div class="ground"></div>
+      <svg class="art" viewBox="0 0 1480 490" aria-hidden="true">
+        <g fill="#221016">
+          <path d="M58 250h18v120H58zM204 250h18v120h-18z"/>
+          <path d="M288 200h18v170h-18zM454 200h18v170h-18z"/>
+          <path d="M536 240h18v130h-18zM686 240h18v130h-18z"/>
+          <path d="M776 230h18v140h-18zM926 230h18v140h-18z"/>
+          <path d="M1016 240h18v130h-18zM1166 240h18v130h-18z"/><rect x="986" y="34" width="228" height="226" rx="18"/>
+          <rect x="1329" y="250" width="22" height="120"/>
+        </g>
+        <g class="tops">
+        <path d="M289 200h182a13 13 0 0 1 0 26H289a13 13 0 0 1 0-26zM377 4h6v30h-6zM697 12h6v60h-6z" fill="#221016"/><circle cx="380" cy="118" r="94" fill="#221016"/>
+        <circle cx="380" cy="10" r="9" fill="#FFC83D"/>
+        <circle cx="380" cy="118" r="70" fill="#FFF6E8"/>
+        <g class="iris"><circle cx="380" cy="118" r="38" fill="#FFC83D"/><circle cx="380" cy="118" r="18" fill="#221016"/><circle cx="387" cy="111" r="5" fill="#FFF6E8"/></g>
+        <circle class="lid" cx="380" cy="118" r="72" fill="#4A2630"/>
+        <rect x="518" y="52" width="204" height="196" rx="16" fill="#FFC83D"/>
+        <g><rect class="dr" style="--i:0" x="530" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:1" x="591" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:2" x="652" y="64" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="88" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:3" x="530" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:4" x="591" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:5" x="652" y="123" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="147" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:6" x="530" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="547" y="206" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:7" x="591" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="608" y="206" width="22" height="6" rx="3" fill="#221016"/><rect class="dr" style="--i:8" x="652" y="182" width="56" height="53" rx="7" fill="#FFE59A"/><rect x="669" y="206" width="22" height="6" rx="3" fill="#221016"/></g>
+        <g class="flag"><path d="M700 14H596l12 18-12 18h104z" fill="#0F7D47"/><text x="656" y="37.500" text-anchor="middle" font-size="15.500" font-weight="760" fill="#fff">New lead</text></g>
+        <path d="M860 214H746A114 114 0 0 1 803 115.300Z" fill="#FFF6E8"/><path d="M860 214 803 115.300A114 114 0 0 1 917 115.300Z" fill="#FFC83D"/><path d="M860 214 917 115.300A114 114 0 0 1 974 214Z" fill="#FFBBA8"/>
+        <g font-size="16" font-weight="720" fill="#221016" text-anchor="middle"><text x="788" y="184">Later</text><text x="860" y="128">Call first</text><text x="930" y="184">Not a fit</text></g>
+        <path class="needle" d="M852 214 860 160 868 214Z" fill="#221016"/><circle cx="860" cy="214" r="15" fill="#221016"/><rect x="738" y="214" width="244" height="26" rx="13" fill="#221016"/>
+        </g>
+        <g class="ring" fill="none" stroke="#221016" stroke-width="6" stroke-linecap="round"><path d="M1254 66q-14 24 0 48M1238 52q-24 38 0 76M1426 66q14 24 0 48M1442 52q24 38 0 76"/></g>
+        <rect x="-2000" y="368" width="5480" height="44" fill="#221016"/>
+        <g id="rollers"></g>
+      </svg>
+      <div class="tread"></div>
+      <div class="card"><b data-name>Maya Lopez</b><span data-email>maya@example.com</span><div class="chips"><i class="c-new">New</i><i class="c-sort" data-sort>Call first</i></div>
+        <svg class="stamp" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F7D47"/><path d="m11 21 6 6 12-13" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <svg class="art beam-layer" viewBox="0 0 1480 490" aria-hidden="true"><path class="beam" d="M368 206h24l84 160H284Z" fill="#FFC83D"/></svg>
+      <div class="panel" aria-hidden="true"><p class="title">Your website form</p><div class="f">Maya Lopez</div><div class="f">maya@example.com</div><div class="f">Quote for a website</div><div class="send">Send</div></div>
+      <div class="slot"></div>
+      <div class="sheet" aria-hidden="true"><p class="title">Google Sheets</p><div class="r h"><span>Name</span><span>Sorted</span></div><div class="r"><span>Tom Becker</span><span>Later</span></div><div class="r"><span>Aisha Khan</span><span>Call first</span></div><div class="r new"><span data-name>Maya Lopez</span><span data-sort>Call first</span></div><div class="r"><span></span><span></span></div></div>
+      <div class="phone" aria-hidden="true"><div class="screen"><p class="title">Team on Telegram</p><div class="msg">New lead<b data-name>Maya Lopez</b><span data-sort>Call first</span></div></div></div>
+      <ol class="labels">
+        <li style="--n:0"><button type="button"><b>Form filled in</b> <span>A new lead arrives</span></button></li>
+        <li style="--n:1"><button type="button"><b>Details checked</b> <span>Typos and bad emails caught</span></button></li>
+        <li style="--n:2"><button type="button"><b>Repeat check</b> <span>Compared with older leads</span></button></li>
+        <li style="--n:3"><button type="button"><b>Sorted</b> <span>By the rules you choose</span></button></li>
+        <li style="--n:4"><button type="button"><b>Saved</b> <span>A new row in Google Sheets</span></button></li>
+        <li style="--n:5"><button type="button"><b>Team alerted</b> <span>A message on Telegram</span></button></li>
       </ol>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-2">Tech Stack</h4>
-      <div class="flex flex-wrap gap-2 mb-4">
-        <template x-for="t in cs.stack" :key="t"><span class="text-[11px] bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1" x-text="t"></span></template>
-      </div>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-2">Example Workflow Definition (Illustrative JSON)</h4>
-      <pre class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs overflow-x-auto mb-4 font-mono leading-relaxed" x-html="cs.jsonHtml"></pre>
-      <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-1">Detailed Breakdown</h4>
-      <p class="text-sm text-slate-400" x-text="cs.breakdown"></p>
-    </div>
-  </div>
-</template>
+    </div></div>
 
-<!-- ================= PROCESS ================= -->
-<section id="process" class="py-20 px-4 sm:px-6 bg-slate-900/30 border-y border-slate-800/60">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">How I Work</h2>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 fade-up">A structured process from manual chaos to reliable automation.</p>
-    <ol class="grid md:grid-cols-4 gap-6 relative">
-      <div class="hidden md:block absolute top-7 left-[12%] right-[12%] h-px bg-gradient-to-r from-emerald-500/40 via-cyan-500/40 to-emerald-500/40" aria-hidden="true"></div>
-      <li class="fade-up relative flex md:flex-col items-start md:items-center gap-4 md:text-center">
-        <span class="w-14 h-14 shrink-0 rounded-2xl grad-btn text-slate-950 font-extrabold flex items-center justify-center relative z-10">01</span>
-        <div><h3 class="text-white font-bold mb-1">Discover</h3><p class="text-sm text-slate-400">Understand the manual process and business objective.</p></div>
-      </li>
-      <li class="fade-up relative flex md:flex-col items-start md:items-center gap-4 md:text-center">
-        <span class="w-14 h-14 shrink-0 rounded-2xl grad-btn text-slate-950 font-extrabold flex items-center justify-center relative z-10">02</span>
-        <div><h3 class="text-white font-bold mb-1">Design</h3><p class="text-sm text-slate-400">Map the workflow and identify AI and automation opportunities.</p></div>
-      </li>
-      <li class="fade-up relative flex md:flex-col items-start md:items-center gap-4 md:text-center">
-        <span class="w-14 h-14 shrink-0 rounded-2xl grad-btn text-slate-950 font-extrabold flex items-center justify-center relative z-10">03</span>
-        <div><h3 class="text-white font-bold mb-1">Build</h3><p class="text-sm text-slate-400">Develop automation, integrations, AI logic, and error handling.</p></div>
-      </li>
-      <li class="fade-up relative flex md:flex-col items-start md:items-center gap-4 md:text-center">
-        <span class="w-14 h-14 shrink-0 rounded-2xl grad-btn text-slate-950 font-extrabold flex items-center justify-center relative z-10">04</span>
-        <div><h3 class="text-white font-bold mb-1">Deploy & Improve</h3><p class="text-sm text-slate-400">Deploy the system, monitor performance, and continuously improve it.</p></div>
-      </li>
+    <div class="result" id="result">
+      <div class="io">
+        <div class="in"><p>What came in</p><b class="messy" id="in-name">maya  lopez</b><span class="messy" id="in-email">Maya@Example.COM</span><span data-need>Quote for a website</span></div>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h28M21 8l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="out"><p>What your team gets</p><b data-name>Maya Lopez</b><span data-email>maya@example.com</span><span data-need>Quote for a website</span><span class="tags"><i>New lead</i> <i data-sort>Call first</i></span></div>
+      </div>
+      <div class="after"><ul class="ticks"><li>Saved to Google Sheets</li><li>Team alerted</li></ul><p>Demo lead</p></div>
+    </div>
+    <p class="sr" id="hero-live" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band tint" id="breaks">
+  <div class="wrap jam-grid">
+    <div class="jam-head">
+      <h2>When something breaks</h2>
+      <p class="lead">Apps go down sometimes. The system should keep the lead, try again and tell you.</p>
+    </div>
+    <figure class="jam idle" id="jam">
+      <svg viewBox="0 0 520 362" role="img" aria-label="A lead on a belt, a Google Sheets screen, a safe tray and a phone">
+        <g class="shake">
+          <path d="M80 214h12v96H80z" fill="#221016"/><path d="M202 220h12v90h-12zM322 220h12v90h-12z" fill="#221016"/><path d="M432 240h14v70h-14z" fill="#221016"/>
+          <rect x="188" y="72" width="160" height="162" rx="14" fill="#221016"/>
+          <rect x="196" y="80" width="144" height="146" rx="8" fill="#fff"/><path d="M196 112V88a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v24z" fill="#0F7D47"/>
+          <text x="207" y="102" font-size="17" font-weight="720" fill="#fff">Google Sheets</text>
+          <path d="M196 150h144M196 188h144" stroke="#D9DED9" stroke-width="2"/>
+          <g fill="#221016" font-size="16"><text x="207" y="137">Tom Becker</text><text x="207" y="175">Aisha Khan</text></g>
+          <g class="j-row"><path d="M196 189h144v29a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFC83D"/><text x="207" y="213" font-size="16" font-weight="720" fill="#221016">Maya Lopez</text></g>
+          <g class="j-down"><path d="M196 112h144v106a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFE3DA"/><g class="j-no"><path d="m254 138 28 28m0-28-28 28" stroke="#C4281A" stroke-width="8" stroke-linecap="round"/><text x="268" y="203" text-anchor="middle" font-size="18" font-weight="720" fill="#8F1C11">No answer</text></g>
+            <g class="j-try"><path class="j-spin" d="M286 142a22 22 0 1 0 4 18M290 134v12h-13" fill="none" stroke="#221016" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="268" y="207" text-anchor="middle" font-size="18" font-weight="720" fill="#221016" id="jam-try">Trying again</text></g></g>
+          <path d="M256 72v-12h24v12z" fill="#221016"/><circle class="j-lamp" cx="268" cy="44" r="19" stroke="#221016" stroke-width="6"/>
+          <g class="j-phone"><rect x="374" y="60" width="130" height="188" rx="20" fill="#221016"/><rect x="382" y="68" width="114" height="172" rx="13" fill="#CFE8F5"/><path d="M382 104V81a13 13 0 0 1 13-13h88a13 13 0 0 1 13 13v23z" fill="#1D86BD"/><text x="393" y="92" font-size="16" font-weight="720" fill="#fff">Telegram</text>
+            <g class="j-msg"><path d="M388 124a10 10 0 0 1 10-10h82a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10h-92z" fill="#fff"/><g font-size="15" fill="#221016"><text x="397" y="136" font-weight="760">Fixed</text><text x="397" y="158">Sheets was</text><text x="397" y="177">down. Lead</text><text x="397" y="196">is saved.</text></g></g></g>
+        </g>
+        <rect x="-40" y="318" width="600" height="44" fill="#221016"/>
+        <path class="j-tread" d="M-40 314H600" stroke="#4A2630" stroke-width="10"/><path class="j-tread j-dash" d="M-40 314H600" stroke="#FF5A30" stroke-width="10" stroke-dasharray="6 28"/>
+        <g id="jam-rollers"></g>
+        <g class="j-card"><g class="j-tilt"><rect width="124" height="66" rx="10" fill="#fff" stroke="#221016" stroke-width="4"/><text x="13" y="28" font-size="18" font-weight="760" fill="#221016">Maya Lopez</text><rect x="12" y="37" width="78" height="21" rx="6" fill="#FFC83D"/><text x="51" y="53" text-anchor="middle" font-size="14" font-weight="720" fill="#221016">Call first</text></g></g>
+        <g class="j-tray"><path d="M10 150h12v36h128v-36h12v56a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><path d="M10 176h152v30a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><text x="86" y="203" text-anchor="middle" font-size="18" font-weight="760" fill="#221016">Safe tray</text></g>
+        <g class="j-bang"><path d="m188 236 9 17 18-7-5 19 18 7-17 9 7 18-19-5-7 18-9-17-18 7 5-19-18-7 17-9-7-18 19 5z" fill="#C4281A" transform="translate(-4 8)"/><path d="M190 262v16m0 9v1" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      </svg>
+      <figcaption>Demo with a made-up lead</figcaption>
+    </figure>
+    <button class="button needs-js" type="button" id="jam-button">Jam the belt</button>
+    <ol class="log" id="jam-log">
+      <li>Google Sheets stops answering, so the belt stops.</li>
+      <li>The lead waits in a safe tray. It isn’t lost.</li>
+      <li>The system waits and tries again. Still no answer.</li>
+      <li>It tries once more. This time the lead is saved.</li>
+      <li>You get an alert that says what broke and that it’s fixed.</li>
+    </ol>
+    <p class="sr" id="jam-live" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band" id="by-hand">
+  <div class="wrap two compare">
+    <div>
+      <h2>What’s left for you to do</h2>
+      <p class="lead">The same new lead, handled by hand and handled by the system.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">By hand</th><th scope="col">With the system</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open the form email</th><td><i class="you">You</i></td><td class="belt"><span class="rider" aria-hidden="true"></span>System</td></tr>
+        <tr><th scope="row">Copy the details into a sheet</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Fix typos and check the email</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Look for repeats</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Decide who to call first</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Tell the team</th><td><i class="you">You</i></td><td class="belt last">System</td></tr>
+        <tr><th scope="row">Call the lead</th><td><i class="you">You</i></td><td><i class="you">You</i></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band tint" id="systems">
+  <div class="wrap">
+    <h2>What I can set up</h2>
+    <p class="lead">Three systems, on their own or together. The examples are demos with <span class="nb">made-up</span> leads.</p>
+
+    <div class="tabs" id="system-tabs" role="tablist" aria-label="Systems">
+      <button type="button" role="tab" id="tab-1" aria-controls="system-1">New leads</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="system-2">List cleanup</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="system-3">Form to Sheets</button>
+    </div>
+
+    <article class="system" id="system-1">
+      <div>
+        <h3>New lead handling</h3>
+        <p>Every new lead is checked, compared with older ones and sorted by your rules, so your team knows who to call first.</p>
+        <button class="button line needs-js" type="button" id="sort-button">Sort the next lead</button>
+      </div>
+      <div class="stage sorter" id="sorter">
+        <div class="queue" id="queue"><p class="lead-card" id="next-lead">Needs help this week</p></div>
+        <div class="bins">
+          <div class="bin" data-bin="0"><h4>Call first</h4><p class="lead-card">Quote for a website</p></div>
+          <div class="bin" data-bin="1"><h4>Later</h4><p class="lead-card">Asking about prices</p></div>
+          <div class="bin" data-bin="2"><h4>Not a fit</h4><p class="lead-card">Selling us ads</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="system" id="system-2">
+      <div>
+        <h3>List cleanup</h3>
+        <p>Repeats and broken emails are taken out, names are tidied, and every lead that’s removed comes with a reason.</p>
+        <button class="button line needs-js" type="button" id="clean-button">Clean the list</button>
+      </div>
+      <div class="stage cleaner clean" id="cleaner">
+        <ul>
+          <li><b>Emma Carter</b><span>emma@example.com</span></li>
+          <li class="fix"><b data-messy="liam  turner" data-tidy="Liam Turner">Liam Turner</b><span data-messy="Liam@Example.COM" data-tidy="liam@example.com">liam@example.com</span><em>Tidied</em></li>
+          <li class="out"><b>EMMA CARTER</b><span>Emma@Example.com</span><em>Repeat</em></li>
+          <li><b>Noah Patel</b><span>noah@example.com</span></li>
+          <li class="out"><b>Lucas Gray</b><span>lucas@</span><em>Broken email</em></li>
+        </ul>
+        <p class="sum" id="clean-sum">5 leads in, 3 kept, 2 removed</p>
+      </div>
+    </article>
+
+    <article class="system" id="system-3">
+      <div>
+        <h3>Form to Sheets and Telegram</h3>
+        <p>Someone fills in your form. A new row appears in your Google Sheet and your team gets a message on Telegram.</p>
+        <button class="button line needs-js" type="button" id="link-button">Send the form</button>
+      </div>
+      <div class="stage linker sent" id="linker">
+        <div class="mini form-mini"><h4>Your form</h4><p>Sofia Rossi</p><p>sofia@<wbr>example.com</p><p class="mini-send">Send</p></div>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="mini-pair">
+          <div class="mini sheet-mini"><h4>Google Sheets</h4><p>Tom Becker</p><p class="arrives">Sofia Rossi</p></div>
+          <div class="mini chat-mini"><h4>Telegram</h4><p class="arrives">New lead: Sofia Rossi</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="real-build">
+  <div class="wrap">
+    <h2>A real build: cleaning a list of 50 test leads</h2>
+    <p class="lead">This one isn’t a demo. It’s a workflow I built in n8n with a Python step. I ran it on 50 test leads: 34 came out clean, and 16 were removed with a reason for each.</p>
+
+    <div class="counts" role="img" aria-label="34 clean leads. 16 removed: 6 repeats, 7 broken emails and 3 with no email.">
+      <div class="count ok"><p><b>34</b> clean</p><div data-squares="34"></div></div>
+      <div class="count"><p><b>7</b> broken emails</p><div data-squares="7"></div></div>
+      <div class="count"><p><b>6</b> repeats</p><div data-squares="6"></div></div>
+      <div class="count"><p><b>3</b> no email</p><div data-squares="3"></div></div>
+    </div>
+
+    <figure class="shot main">
+      <a href="/assets/workflow.webp" data-zoom="The workflow in n8n"><img src="/assets/workflow.webp" width="1160" height="442" loading="lazy" alt="The n8n workflow after a run: 50 rows read from a Google Sheet, a Python step, then a check that sends 34 rows to one sheet and 16 to another."><span class="zoom-tag">Zoom in</span></a>
+      <figcaption>The workflow reads the list from Google Sheets, checks every row with Python, then saves the clean leads in one sheet and the removed ones in another. <strong>I started this test by hand. For a client, it starts by itself when a new lead comes in.</strong></figcaption>
+    </figure>
+    <p class="swipe">Swipe to see before, after and removed.</p>
+    <div class="shots">
+      <figure class="shot" style="--w:1.32"><a href="/assets/leads-before.webp" data-zoom="Before: part of the test list"><img src="/assets/leads-before.webp" width="746" height="565" loading="lazy" alt="Part of the test list before cleaning, with repeats, uneven capitals and missing or broken emails."><span class="zoom-tag">Zoom in</span></a><figcaption>Before: part of the test list</figcaption></figure>
+      <figure class="shot" style="--w:1.087"><a href="/assets/leads-after.webp" data-zoom="After: part of the clean list"><img src="/assets/leads-after.webp" width="614" height="565" loading="lazy" alt="Part of the clean list, with tidy names and lowercase emails."><span class="zoom-tag">Zoom in</span></a><figcaption>After: part of the clean list</figcaption></figure>
+      <figure class="shot last" style="--w:2.145"><a href="/assets/leads-removed.webp" data-zoom="Removed: all 16 leads, with the reason"><img src="/assets/leads-removed.webp" width="1152" height="537" loading="lazy" alt="The 16 removed leads, each marked duplicate, invalid email or missing email."><span class="zoom-tag">Zoom in</span></a><figcaption>Removed: all 16 leads, with the reason</figcaption></figure>
+    </div>
+    <p class="small">These are test leads. I’ve covered the email addresses so they can’t be used.</p>
+  </div>
+</section>
+
+<section class="band tint" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>You show me how leads reach you now.</h3></li>
+      <li><h3>We agree on the rules and where good leads should go.</h3></li>
+      <li><h3>I build it, you test it, and I fix what breaks.</h3></li>
     </ol>
   </div>
 </section>
 
-<!-- ================= ROI CALCULATOR ================= -->
-<section id="roi-calculator" class="py-20 sm:py-28 px-4 sm:px-6">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">How Much Could Automation Save?</h2>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 fade-up">Adjust the sliders for a rough, illustrative estimate — not a guarantee of results.</p>
-    <div class="fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 grid md:grid-cols-2 gap-8">
-      <div class="space-y-7">
-        <div>
-          <label for="roi-hours" class="flex justify-between text-sm font-semibold text-white mb-2">
-            <span>Manual hours per week</span><span class="text-emerald-400" x-text="roi.hours + ' hrs'"></span>
-          </label>
-          <input id="roi-hours" type="range" min="1" max="40" step="1" x-model.number="roi.hours" class="w-full">
-        </div>
-        <div>
-          <label for="roi-rate" class="flex justify-between text-sm font-semibold text-white mb-2">
-            <span>Estimated hourly labor cost</span><span class="text-emerald-400" x-text="fmtCurrency(roi.rate)"></span>
-          </label>
-          <input id="roi-rate" type="range" min="5" max="200" step="5" x-model.number="roi.rate" class="w-full">
-        </div>
-        <div>
-          <label for="roi-eff" class="flex justify-between text-sm font-semibold text-white mb-2">
-            <span>Estimated automation efficiency</span><span class="text-emerald-400" x-text="roi.eff + '%'"></span>
-          </label>
-          <input id="roi-eff" type="range" min="50" max="95" step="5" x-model.number="roi.eff" class="w-full">
-        </div>
-      </div>
-      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-6 flex flex-col justify-center">
-        <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-1">Estimated Potential Savings</h3>
-        <p class="text-[11px] text-amber-300/90 font-semibold mb-4"><i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>Illustrative estimate — not a guarantee</p>
-        <dl class="space-y-3 text-sm">
-          <div class="flex justify-between"><dt class="text-slate-400">Weekly hours saved</dt><dd class="text-white font-bold transition-all" x-text="roiWeeklyHours().toFixed(1) + ' hrs'"></dd></div>
-          <div class="flex justify-between"><dt class="text-slate-400">Annual hours saved</dt><dd class="text-white font-bold transition-all" x-text="Math.round(roiAnnualHours()).toLocaleString('en-US') + ' hrs'"></dd></div>
-          <div class="flex justify-between"><dt class="text-slate-400">Monthly savings</dt><dd class="text-white font-bold transition-all" x-text="'~' + fmtCurrency(roiAnnualSavings() / 12)"></dd></div>
-          <div class="flex justify-between border-t border-slate-800 pt-3"><dt class="text-slate-300 font-semibold">Annual labor cost savings</dt><dd class="text-lg font-extrabold grad-text transition-all" x-text="'~' + fmtCurrency(roiAnnualSavings())"></dd></div>
-        </dl>
-        <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">"These estimates are illustrative and actual results depend on workflow complexity, implementation quality, and business conditions."</p>
-        <a href="#contact" class="grad-btn text-center text-slate-950 font-semibold px-5 py-3 rounded-xl text-sm mt-5">Let's Automate This Process</a>
-      </div>
+<section class="band" id="about">
+  <div class="wrap about">
+    <!-- Photo: save it as assets/photo.jpg (portrait, about 800 by 1000), then replace the whole <div class="here"> below with
+         <img class="photo" src="/assets/photo.jpg" width="800" height="1000" alt="Lalit"> -->
+    <div class="here"><p>Nepal</p><p class="clock" id="clock">UTC+5:45</p><p id="clock-note">My time zone</p></div>
+    <div>
+      <h2>About</h2>
+      <p>I’m Lalit, and I live in Nepal. I build lead generation automations with n8n and Python, which means small systems that do the repetitive work on your new leads.</p>
+      <p>I’m taking on my first clients now. You’d work directly with me from the first message to the finished system.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<!-- CONTACT FORM AND N8N WEBHOOK CONFIGURATION — UPDATE WEBHOOK URL HERE -->
-<!-- The webhook URL constant (N8N_WEBHOOK_URL) is defined in the config script in <head>. -->
-<!-- If the webhook is empty but your email is configured, the form uses a mailto fallback. -->
-<section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 bg-slate-900/30 border-t border-slate-800/60">
-  <div class="max-w-3xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-3 fade-up">Have a Repetitive Process? Let's Automate It.</h2>
-    <p class="text-slate-400 text-center max-w-xl mx-auto mb-4 fade-up">Tell me what you're doing manually today, and I'll help identify where AI and automation can make the biggest impact.</p>
-    <p class="text-xs text-slate-500 text-center mb-10 fade-up"><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5" aria-hidden="true"></i><span x-text="cfg.availabilityNote">Based in Nepal (GMT+5:45) · Available for remote projects worldwide</span></p>
-
-    <form class="fade-up bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5" @submit.prevent="submitForm" novalidate>
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label for="f-name" class="block text-sm font-semibold text-white mb-1.5">Name <span class="text-emerald-400" aria-hidden="true">*</span></label>
-          <input id="f-name" name="name" type="text" x-model="form.name" required autocomplete="name"
-            class="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:border-emerald-500 focus:outline-none transition-colors"
-            placeholder="Your name" :aria-invalid="!!errors.name" :aria-describedby="errors.name ? 'err-name' : null">
-          <p id="err-name" class="text-xs text-red-400 mt-1" x-show="errors.name" x-text="errors.name" x-cloak role="alert"></p>
-        </div>
-        <div>
-          <label for="f-email" class="block text-sm font-semibold text-white mb-1.5">Email <span class="text-emerald-400" aria-hidden="true">*</span></label>
-          <input id="f-email" name="email" type="email" x-model="form.email" required autocomplete="email"
-            class="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:border-emerald-500 focus:outline-none transition-colors"
-            placeholder="you@company.com" :aria-invalid="!!errors.email" :aria-describedby="errors.email ? 'err-email' : null">
-          <p id="err-email" class="text-xs text-red-400 mt-1" x-show="errors.email" x-text="errors.email" x-cloak role="alert"></p>
-        </div>
-      </div>
-      <div>
-        <label for="f-type" class="block text-sm font-semibold text-white mb-1.5">Project Type <span class="text-emerald-400" aria-hidden="true">*</span></label>
-        <select id="f-type" name="project_type" x-model="form.project_type" required
-          class="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-500 focus:outline-none transition-colors"
-          :aria-invalid="!!errors.project_type" :aria-describedby="errors.project_type ? 'err-type' : null">
-          <option value="" disabled>Select a project type…</option>
-          <option>Custom n8n Workflow</option>
-          <option>AI Agent / Chatbot</option>
-          <option>Web Scraping / Data Pipeline</option>
-          <option>API / SaaS Integration</option>
-          <option>RAG / Knowledge Base</option>
-          <option>General Consulting</option>
-        </select>
-        <p id="err-type" class="text-xs text-red-400 mt-1" x-show="errors.project_type" x-text="errors.project_type" x-cloak role="alert"></p>
-      </div>
-      <div>
-        <label for="f-message" class="block text-sm font-semibold text-white mb-1.5">Message <span class="text-emerald-400" aria-hidden="true">*</span></label>
-        <textarea id="f-message" name="message" rows="5" x-model="form.message" required
-          class="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:border-emerald-500 focus:outline-none transition-colors resize-y"
-          placeholder="Describe the manual process you'd like to automate…" :aria-invalid="!!errors.message" :aria-describedby="errors.message ? 'err-message' : null"></textarea>
-        <p id="err-message" class="text-xs text-red-400 mt-1" x-show="errors.message" x-text="errors.message" x-cloak role="alert"></p>
-      </div>
-
-      <div aria-live="polite">
-        <p class="text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3" x-show="formState === 'success'" x-cloak>
-          <i class="fa-solid fa-circle-check mr-2" aria-hidden="true"></i>Thanks! Your project request has been received.
-        </p>
-        <p class="text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3" x-show="formState === 'mailto'" x-cloak>
-          <i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>Your email client should have opened with your message ready to send. If not, email me directly.
-        </p>
-        <p class="text-sm text-red-300 bg-red-500/10 border border-red-500/25 rounded-xl px-4 py-3" x-show="formState === 'error'" x-cloak>
-          <i class="fa-solid fa-circle-exclamation mr-2" aria-hidden="true"></i>Something went wrong. Please try again or contact me directly.
-        </p>
-        <p class="text-sm text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 rounded-xl px-4 py-3" x-show="formState === 'unconfigured'" x-cloak>
-          <i class="fa-solid fa-gear mr-2" aria-hidden="true"></i>The contact form isn't connected yet. Please set <code class="font-mono">N8N_WEBHOOK_URL</code> or your email in the site configuration.
-        </p>
-      </div>
-
-      <button type="submit" class="grad-btn w-full text-slate-950 font-semibold px-6 py-3.5 rounded-xl text-sm disabled:opacity-60 disabled:cursor-not-allowed" :disabled="formState === 'sending'">
-        <span x-show="formState !== 'sending'">Send Project Request</span>
-        <span x-show="formState === 'sending'" x-cloak><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Sending...</span>
-      </button>
-    </form>
-
-    <!-- BOOKING / CALENDLY CONFIGURATION — UPDATE BOOKING URL HERE -->
-    <!-- The booking URL (calendlyUrl) is defined in the config script in <head>. -->
-    <div class="text-center mt-10 fade-up" x-show="isConfigured(cfg.calendlyUrl)" x-cloak>
-      <p class="text-slate-400 mb-4">Prefer a quick conversation?</p>
-      <a :href="cfg.calendlyUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-slate-700 hover:border-emerald-500/50 bg-slate-900/50 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors">
-        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a Discovery Call
-      </a>
+<section class="band tint" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Contact me</h2>
+      <p class="lead">I reply within 24 hours. If you’d rather write an email, use this address:</p>
+      <p><a class="email" href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></p>
     </div>
+
+    <form id="contact-form" action="mailto:operonflow@gmail.com" method="post" enctype="text/plain">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <p class="error" id="name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <p class="error" id="email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="message">How do you handle new leads now?</label>
+        <textarea id="message" name="message" rows="4" maxlength="4000" required></textarea>
+        <p class="error" id="message-error" hidden></p>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="leave-blank">Leave this empty</label>
+        <input id="leave-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="button" type="submit">Send message</button>
+      <div id="form-status" class="status" role="status" tabindex="-1"></div>
+    </form>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-<!-- FOOTER AND SOCIAL LINKS — UPDATE THESE LINKS -->
-<footer class="border-t border-slate-800 py-12 px-4 sm:px-6">
-  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
-    <div class="text-center md:text-left">
-      <p class="font-bold text-white text-lg" x-text="cfg.name">[YOUR NAME]</p>
-      <p class="text-sm text-emerald-400 font-semibold mb-2">AI Automation Specialist</p>
-      <p class="text-sm text-slate-500 max-w-sm mb-2">"Building intelligent automation systems that turn repetitive work into scalable workflows."</p>
-      <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot mr-1.5" aria-hidden="true"></i><span x-text="cfg.availabilityNote">Based in Nepal (GMT+5:45) · Available for remote projects worldwide</span></p>
-    </div>
-    <nav aria-label="Social links">
-      <ul class="flex items-center gap-4">
-        <!--
-        <li><a href="[YOUR GITHUB URL]" target="_blank" rel="noopener" aria-label="GitHub profile" class="w-11 h-11 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"><i class="fa-brands fa-github text-lg" aria-hidden="true"></i></a></li>
-        <li><a href="[YOUR LINKEDIN URL]" target="_blank" rel="noopener" aria-label="LinkedIn profile" class="w-11 h-11 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"><i class="fa-brands fa-linkedin-in text-lg" aria-hidden="true"></i></a></li>
-        <li><a href="[YOUR X URL]" target="_blank" rel="noopener" aria-label="X (Twitter) profile" class="w-11 h-11 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"><i class="fa-brands fa-x-twitter text-lg" aria-hidden="true"></i></a></li>
-        -->
-        <li x-show="isConfigured(cfg.fiverrUrl)" x-cloak><a :href="cfg.fiverrUrl" target="_blank" rel="noopener" aria-label="Fiverr profile" class="w-11 h-11 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"><i class="fa-solid fa-briefcase text-lg" aria-hidden="true"></i></a></li>
-        <li><a href="mailto:operonflow@gmail.com" aria-label="Send email" class="w-11 h-11 rounded-xl border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"><i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i></a></li>
-      </ul>
-    </nav>
-  </div>
-  <p class="text-center text-xs text-slate-600 mt-10">© 2026 <span x-text="cfg.name">[YOUR NAME]</span>. All rights reserved.</p>
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Lalit, Nepal</p><a href="mailto:operonflow@gmail.com">operonflow@gmail.com</a></div>
 </footer>
 
-<script>
-function siteApp() {
-  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const hl = obj => esc(JSON.stringify(obj, null, 2))
-    .replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="text-cyan-300">$1</span>$2')
-    .replace(/:\s*(&quot;[^&]*?&quot;)/g, ': <span class="text-emerald-300">$1</span>');
-
-  return {
-    cfg: window.SITE_CONFIG,
-    scrolled: false,
-    modal: null,
-    roi: { hours: 10, rate: 50, eff: 70 },
-    form: { name: '', email: '', project_type: '', message: '' },
-    errors: {},
-    formState: 'idle',
-
-    techStack: [
-      { name: 'Automation', items: [
-        { name: 'n8n', desc: 'Workflow orchestration platform', icon: 'fa-solid fa-circle-nodes' },
-        { name: 'Webhooks', desc: 'Event-driven triggers', icon: 'fa-solid fa-tower-broadcast' },
-        { name: 'REST APIs', desc: 'System-to-system communication', icon: 'fa-solid fa-plug' },
-        { name: 'OAuth', desc: 'Secure service authentication', icon: 'fa-solid fa-key' },
-        { name: 'JSON', desc: 'Structured data exchange', icon: 'fa-solid fa-code' }
-      ]},
-      { name: 'Programming', items: [
-        { name: 'Python', desc: 'Scraping, data, and AI logic', icon: 'fa-brands fa-python' },
-        { name: 'JavaScript', desc: 'Custom nodes and web logic', icon: 'fa-brands fa-js' },
-        { name: 'FastAPI', desc: 'High-performance API services', icon: 'fa-solid fa-bolt' }
-      ]},
-      { name: 'AI & LLMs', items: [
-        { name: 'OpenAI API', desc: 'GPT models for automation', icon: 'fa-solid fa-brain' },
-        { name: 'Anthropic Claude', desc: 'Reasoning and analysis tasks', icon: 'fa-solid fa-comment-dots' },
-        { name: 'LLM APIs', desc: 'Model-agnostic integrations', icon: 'fa-solid fa-microchip' },
-        { name: 'AI Agents', desc: 'Tool-using autonomous systems', icon: 'fa-solid fa-robot' }
-      ]},
-      { name: 'Data & Knowledge', items: [
-        { name: 'Pinecone', desc: 'Managed vector database', icon: 'fa-solid fa-database' },
-        { name: 'Qdrant', desc: 'Open-source vector search', icon: 'fa-solid fa-magnifying-glass' },
-        { name: 'Vector Databases', desc: 'Semantic similarity storage', icon: 'fa-solid fa-cubes' },
-        { name: 'RAG', desc: 'Retrieval-augmented generation', icon: 'fa-solid fa-book-open' }
-      ]},
-      { name: 'Cloud & Infrastructure', items: [
-        { name: 'AWS', desc: 'Cloud hosting and services', icon: 'fa-brands fa-aws' },
-        { name: 'Cloud Services', desc: 'Managed infrastructure', icon: 'fa-solid fa-cloud' },
-        { name: 'Docker', desc: 'Containerized deployment', icon: 'fa-brands fa-docker' }
-      ]},
-      { name: 'Business Integrations', items: [
-        { name: 'Gmail', desc: 'Email automation', icon: 'fa-solid fa-envelope' },
-        { name: 'Slack', desc: 'Team notifications and bots', icon: 'fa-brands fa-slack' },
-        { name: 'Google Sheets', desc: 'Lightweight data operations', icon: 'fa-solid fa-table' },
-        { name: 'Notion', desc: 'Knowledge base integration', icon: 'fa-solid fa-note-sticky' },
-        { name: 'CRMs', desc: 'Sales pipeline automation', icon: 'fa-solid fa-address-book' }
-      ]}
-    ],
-
-    caseStudies: [
-      {
-        id: 1, label: 'Concept Project', title: 'Autonomous AI Customer Support Agent',
-        problem: 'Support requests require manual classification and repetitive responses.',
-        solution: 'An AI workflow receives support requests, classifies intent, retrieves relevant knowledge, generates responses, and escalates complex cases.',
-        architecture: 'Incoming Email → Webhook / Trigger → LLM Intent Classifier → Vector Knowledge Search → AI Response → Human Approval → Gmail Reply',
-        steps: ['Incoming email hits an n8n webhook trigger', 'An LLM classifies the request intent and urgency', 'Relevant knowledge is retrieved via vector search', 'The AI drafts a contextual response', 'Complex cases are escalated; standard cases go to human approval', 'The approved reply is sent via Gmail'],
-        stack: ['n8n', 'OpenAI', 'Vector Search', 'Gmail'],
-        jsonHtml: hl({ trigger: 'webhook', nodes: [ { type: 'classifier', model: 'LLM' }, { type: 'vector_search', database: 'Pinecone' }, { type: 'response_generator', model: 'LLM' }, { type: 'approval', mode: 'human_in_the_loop' }, { type: 'notification', service: 'Gmail' } ] }),
-        breakdown: 'This concept design keeps a human in the loop for quality control while automating the repetitive parts: reading, classifying, researching, and drafting. Escalation rules ensure complex or sensitive requests always reach a person. Designed to reduce repetitive support handling — actual outcomes depend on implementation.'
-      },
-      {
-        id: 2, label: 'Automation Prototype', title: 'Automated B2B Lead Enrichment & Data Pipeline',
-        problem: 'Sales teams spend time manually collecting and organizing lead information.',
-        solution: 'A workflow collects leads, enriches data, validates information, structures records, and sends qualified leads to the appropriate channel.',
-        architecture: 'Lead Source → Python Scraper → Data Cleaning → Enrichment → Lead Qualification → Google Sheets → Slack Alert',
-        steps: ['Leads are collected from configured sources', 'A Python scraper gathers public company data', 'Records are cleaned and de-duplicated', 'Data is enriched with additional fields', 'Leads are scored against qualification rules', 'Structured records land in Google Sheets', 'Qualified leads trigger a Slack alert'],
-        stack: ['Python', 'n8n', 'Slack', 'Google Sheets'],
-        jsonHtml: hl({ trigger: 'schedule', nodes: [ { type: 'scraper', runtime: 'Python' }, { type: 'data_cleaning', method: 'dedupe_validate' }, { type: 'enrichment', source: 'public_data' }, { type: 'qualification', method: 'rules_engine' }, { type: 'storage', service: 'Google Sheets' }, { type: 'notification', service: 'Slack' } ] }),
-        breakdown: 'This prototype demonstrates a full lead pipeline: collection, cleaning, enrichment, qualification, storage, and alerting. Each stage is modular so sources, scoring rules, and destinations can be swapped per business. Designed to automate repetitive lead research — no specific performance results are claimed.'
-      },
-      {
-        id: 3, label: 'Proof of Concept', title: 'Enterprise RAG Knowledge Base Sync',
-        problem: 'Company knowledge becomes outdated across multiple systems.',
-        solution: 'A synchronization pipeline retrieves updated documentation, processes content, generates embeddings, and updates a vector database for AI retrieval.',
-        architecture: 'Notion → API Sync → Document Processing → Embedding Generation → Pinecone → RAG Retrieval → AI Assistant',
-        steps: ['Updated pages are pulled from Notion via API', 'Documents are chunked and processed', 'Embeddings are generated for each chunk', 'Vectors are upserted into Pinecone', 'A RAG layer retrieves relevant context at query time', 'The AI assistant answers from current knowledge'],
-        stack: ['FastAPI', 'Pinecone', 'Notion API', 'LLM'],
-        jsonHtml: hl({ trigger: 'webhook', nodes: [ { type: 'api_sync', source: 'Notion' }, { type: 'document_processing', method: 'chunking' }, { type: 'embedding', model: 'LLM' }, { type: 'vector_search', database: 'Pinecone' }, { type: 'rag_retrieval', service: 'FastAPI' } ] }),
-        breakdown: 'This proof of concept keeps an AI knowledge system continuously in sync with the source of truth. Incremental syncs process only changed documents, keeping embedding costs low and retrieval quality high. Designed for continuously updated AI knowledge systems — outcomes vary by content and setup.'
-      }
-    ],
-
-    init() {
-      const onScroll = () => { this.scrolled = window.scrollY > 24; };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-      } else {
-        document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-      }
-    },
-
-    isConfigured(v) { return !!v && !v.includes('[') && v.trim() !== ''; },
-
-    openModal(id) { this.modal = id; document.documentElement.style.overflow = 'hidden'; },
-    closeModal() { if (this.modal !== null) { this.modal = null; document.documentElement.style.overflow = ''; } },
-
-    roiWeeklyHours() { return this.roi.hours * (this.roi.eff / 100); },
-    roiAnnualHours() { return this.roi.hours * 52 * (this.roi.eff / 100); },
-    roiAnnualSavings() { return this.roiAnnualHours() * this.roi.rate; },
-    fmtCurrency(n) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n); },
-
-    validate() {
-      this.errors = {};
-      if (!this.form.name.trim()) this.errors.name = 'Please enter your name.';
-      if (!this.form.email.trim()) this.errors.email = 'Please enter your email address.';
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email.trim())) this.errors.email = 'Please enter a valid email address.';
-      if (!this.form.project_type) this.errors.project_type = 'Please select a project type.';
-      if (!this.form.message.trim()) this.errors.message = 'Please describe the process you want to automate.';
-      return Object.keys(this.errors).length === 0;
-    },
-
-    async submitForm() {
-      if (this.formState === 'sending') return; // prevent duplicate submissions
-      if (!this.validate()) { this.formState = 'idle'; return; }
-      const url = (window.N8N_WEBHOOK_URL || '').trim();
-      if (!url) {
-        // Mailto fallback: works only if your email is configured in SITE_CONFIG.
-        if (this.isConfigured(this.cfg.email)) {
-          const subject = encodeURIComponent('Automation Project Request: ' + this.form.project_type);
-          const body = encodeURIComponent('Name: ' + this.form.name + '\nEmail: ' + this.form.email + '\nProject Type: ' + this.form.project_type + '\n\n' + this.form.message);
-          window.location.href = 'mailto:' + this.cfg.email + '?subject=' + subject + '&body=' + body;
-          this.formState = 'mailto';
-        } else {
-          this.formState = 'unconfigured';
-        }
-        return;
-      }
-      this.formState = 'sending';
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: this.form.name.trim(),
-            email: this.form.email.trim(),
-            project_type: this.form.project_type,
-            message: this.form.message.trim(),
-            submitted_at: new Date().toISOString()
-          })
-        });
-        if (!res.ok) throw new Error('Request failed');
-        this.formState = 'success';
-        this.form = { name: '', email: '', project_type: '', message: '' };
-      } catch (e) {
-        this.formState = 'error';
-      }
-    }
-  };
-}
-</script>
-
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-bar"><p id="zoom-title"></p><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-close">Close</button></div>
+  <div class="zoom-pane" id="zoom-pane"><img id="zoom-img" alt=""></div>
+</dialog>
 </body>
 </html>
