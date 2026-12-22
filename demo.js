@@ -1,4 +1,4 @@
-// Runs the demos and the picture viewer. Nothing here sends or saves anything.
+// Runs the demos on the home page and the picture viewer on the project pages. Nothing here sends or saves anything.
 // If any of it fails, the page falls back to its plain version with all text showing.
 (function () {
   'use strict';
@@ -346,7 +346,7 @@
 
   function viewer() {
     var dialog = $('#zoom'), pane = $('#zoom-pane'), img = $('#zoom-img'), level = 1, base = 0;
-    if (!dialog.showModal) return; // older browsers just open the picture
+    if (!dialog || !dialog.showModal) return; // older browsers just open the picture
     function set(to, px, py) {
       var before = img.clientWidth || 1, r = pane.getBoundingClientRect();
       px = px === undefined ? r.width / 2 : px - r.left; py = py === undefined ? r.height / 2 : py - r.top;
@@ -387,8 +387,11 @@
     pane.addEventListener('pointercancel', function () { from = null; pane.classList.remove('drag'); });
   }
 
-  function rest() {
+  function squares() {
     $$('[data-squares]').forEach(function (box) { for (var i = 0; i < +box.dataset.squares; i++) box.appendChild(document.createElement('i')); });
+  }
+
+  function menuAndClock() {
     var top = $('.top');
     new IntersectionObserver(function (e) { top.classList.toggle('past', !e[0].isIntersecting); }, { rootMargin: '-56px 0px 0px' }).observe($('#hero'));
     function time() {
@@ -397,5 +400,8 @@
     time(); setInterval(time, 15000);
   }
 
-  try { rest(); systemTabs(); viewer(); hero(); jam(); sorter(); cleaner(); linker(); } catch (error) { root.className = ''; throw error; }
+  try {
+    squares(); viewer();
+    if ($('#hero')) { menuAndClock(); systemTabs(); hero(); jam(); sorter(); cleaner(); linker(); }
+  } catch (error) { root.className = ''; throw error; }
 })();
