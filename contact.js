@@ -1,7 +1,7 @@
 // Sends the contact form to n8n, which emails it on.
 // Without this script the form opens the visitor's own email app instead.
 (function () {
-  var ENDPOINT = 'https://operonflow.tech/webhook/0bc6ae4f-1953-490a-b0cb-c868c54761a1';
+  var ENDPOINT = 'https://operonflow.tech/webhook/fb383930-e315-4fa3-b09b-901f2ab03934';
   var EMAIL = 'operonflow@gmail.com';
   var TIMEOUT_MS = 15000;
   var MIN_FILL_MS = 3000; // people take longer than this, bots usually don't
