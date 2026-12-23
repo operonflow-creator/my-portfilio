@@ -6,6 +6,7 @@
   var $ = function (s, from) { return (from || document).querySelector(s); };
   var $$ = function (s, from) { return Array.prototype.slice.call((from || document).querySelectorAll(s)); };
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var phone = matchMedia('(max-width: 599px)');
   var STOP = {};
 
   // A sleep that waits while the demo is paused, off screen or in a hidden tab, and stops when a newer run starts.
@@ -43,6 +44,8 @@
   function hero() {
     var machine = $('#machine'), view = $('.view', machine), card = $('.card', machine), world = $('.world', machine);
     var pause = $('#pause'), who = $('#who'), live = $('#hero-live'), fields = $$('.f', machine), labels = $$('.labels button', machine);
+    // Phones show one lead card and a list of the steps instead of the drawn machine. The same steps run both.
+    var simple = $('#simple'), slipName = $('#simple-name'), slipEmail = $('#simple-email'), rows = $$('ol li', simple);
     var c = clock(), at = 6, follow = false, scale = 1, idle = true, MOVE = 600;
     var ANGLE = { 'Later': -60, 'Call first': 0 };
     var samples = [
@@ -100,15 +103,18 @@
       $('#now-count').textContent = 'Step ' + n + ' of 6';
       $('#now-name').textContent = $('b', labels[n - 1]).textContent;
       $$('.segs i', machine).forEach(function (s, i) { s.className = i + 1 < n ? 'did' : i + 1 === n ? 'on' : ''; });
-      labels.forEach(function (b, i) { if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      [labels, rows].forEach(function (list) { list.forEach(function (b, i) { if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); });
       camera();
     }
     function act(n, on) { machine.classList.toggle('act' + n, on); }
     function finish(n, p) {
       act(n, false);
       machine.classList.add('s' + n);
-      if (n === 1) machine.classList.remove('waiting', 'out');
-      if (n === 2) { $('[data-name]', card).textContent = p.name; $('[data-email]', card).textContent = p.email; }
+      if (n === 1) { machine.classList.remove('waiting', 'out'); slipName.textContent = p.raw; slipEmail.textContent = p.rawEmail; }
+      if (n === 2) {
+        $('[data-name]', card).textContent = slipName.textContent = p.name; $('[data-email]', card).textContent = slipEmail.textContent = p.email;
+        slipName.classList.remove('messy'); slipEmail.classList.remove('messy');
+      }
       if (n === 4) machine.classList.remove('un4');
     }
     function reset(p) {
@@ -118,13 +124,14 @@
       $('[data-name]', card).textContent = p.raw; $('[data-email]', card).textContent = p.rawEmail;
       $('#in-name').textContent = p.raw; $('#in-email').textContent = p.rawEmail;
       $('#in-name').classList.toggle('messy', p.raw !== p.name);
-      fields.forEach(function (f) { f.textContent = ''; f.classList.remove('on'); });
+      slipName.classList.toggle('messy', p.raw !== p.name); slipEmail.classList.add('messy');
+      fields.concat(slipName, slipEmail).forEach(function (f) { f.textContent = ''; f.classList.remove('on'); });
       $$('.fx', machine).forEach(function (e) { e.remove(); });
     }
-    async function type(f, text, id) {
-      f.classList.add('on');
-      for (var k = 1; k <= text.length; k++) { f.textContent = text.slice(0, k); if (!calm.matches) await c.sleep(k % 3 ? 20 : 34, id); }
-      f.classList.remove('on');
+    async function type(boxes, text, id) {
+      boxes.forEach(function (f) { f.classList.add('on'); });
+      for (var k = 1; k <= text.length; k++) { boxes.forEach(function (f) { f.textContent = text.slice(0, k); }); if (!calm.matches) await c.sleep(k % 3 ? 20 : 34, id); }
+      boxes.forEach(function (f) { f.classList.remove('on'); });
     }
     function throwTo(el, from, to, ms) {
       if (calm.matches) return;
@@ -135,7 +142,7 @@
     }
     var steps = {
       1: async function (p, id) {
-        await type(fields[0], p.raw, id); await type(fields[1], p.rawEmail, id); await type(fields[2], p.need, id);
+        await type([fields[0], slipName], p.raw, id); await type([fields[1], slipEmail], p.rawEmail, id); await type([fields[2]], p.need, id);
         await c.sleep(180, id); machine.classList.add('press'); await c.sleep(190, id); machine.classList.remove('press');
         machine.classList.add('out'); await c.sleep(600, id);
       },
@@ -163,6 +170,11 @@
       setIdle(false); setPaused(false); live.textContent = '';
       instantly(function () { reset(p); for (var i = 1; i < from; i++) finish(i, p); mark(from); });
       if (from > 1) fields.forEach(function (f, i) { f.textContent = [p.raw, p.rawEmail, p.need][i]; });
+      if (phone.matches && calm.matches) { // no animation: straight to the finished lead
+        instantly(function () { for (var i = 1; i < 7; i++) finish(i, p); mark(6); machine.classList.add('done'); });
+        if (mine) say(p);
+        return setIdle(true);
+      }
       try {
         for (var n = from; n < 7; n++) {
           if (n !== from) { mark(n); machine.classList.add('moving'); await c.sleep(MOVE, id); machine.classList.remove('moving'); }
@@ -172,12 +184,11 @@
           await c.sleep(n === 6 ? 1000 : 300, id); act(n, false);
         }
         machine.classList.add('done');
-        if (mine) {
-          live.textContent = 'Demo finished. ' + p.name + ' is saved to Google Sheets and the team is alerted. Nothing was really sent.';
-          setIdle(true);
-        } else { await c.sleep(5500, id); next(); }
+        if (mine) { say(p); setIdle(true); }
+        else { await c.sleep(5500, id); next(); }
       } catch (e) { quiet(e); }
     }
+    function say(p) { live.textContent = 'Demo finished. ' + p.name + ' is saved to Google Sheets and the team is alerted. Nothing was really sent.'; }
     function next() { play(samples[turn++ % samples.length]); }
 
     $('#try').addEventListener('submit', function (e) {
@@ -185,12 +196,17 @@
       var name = who.value;
       who.blur();
       var box = machine.getBoundingClientRect();
-      if (box.bottom > innerHeight + 4 || box.top < 56) machine.scrollIntoView({ block: follow ? 'end' : 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+      if (box.bottom > innerHeight + 4 || box.top < 56) machine.scrollIntoView({ block: phone.matches ? 'start' : follow ? 'end' : 'center', behavior: calm.matches ? 'auto' : 'smooth' });
       play({ raw: name.trim() ? name : 'test  lead', sort: 'Call first', need: 'Quote for a website' });
     });
     labels.forEach(function (b, i) { b.addEventListener('click', function () { play(last, i + 1); }); });
     pause.addEventListener('click', function () { if (idle) next(); else setPaused(!c.paused); });
-    new IntersectionObserver(function (e) { c.away = !e[0].isIntersecting; }, { threshold: .1 }).observe(view);
+    var scenes = [view, simple], seen = [false, false]; // only one of them is showing
+    var watch = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { seen[scenes.indexOf(e.target)] = e.isIntersecting; });
+      c.away = !seen[0] && !seen[1];
+    }, { threshold: .1 });
+    scenes.forEach(function (e) { watch.observe(e); });
     addEventListener('resize', function () { instantly(fit); });
 
     instantly(function () { fit(); mark(6); if (!calm.matches) { reset(person(samples[0])); mark(1); } });
@@ -281,7 +297,7 @@
 
   // On phones the three systems share one place, with tabs. On wider screens they all show.
   function systemTabs() {
-    var tabs = $$('#system-tabs button'), panels = $$('.system'), phone = matchMedia('(max-width: 599px)'), now = 0;
+    var tabs = $$('#system-tabs button'), panels = $$('.system'), now = 0;
     function show(i) {
       now = i;
       tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });

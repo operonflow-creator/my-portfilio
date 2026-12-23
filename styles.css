@@ -2,6 +2,7 @@
   --field: #FF5A30; --floor: #EC4A20; --ink: #221016; --ink2: #4A2630; --cream: #FFF6E8; --butter: #FFC83D;
   --green: #0F7D47; --blue: #1D86BD; --red: #A3261B;
   --paper: #FFFFFF; --tint: #F7F4F2; --line: #E3DBD8; --soft: #5E4A50; --input-line: #8D7B80;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.500 3.500 3.500L17 9' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --move: .6s; --ease: cubic-bezier(.65, 0, .25, 1); --pop: cubic-bezier(.3, 1.5, .5, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -171,7 +172,9 @@ svg.art { left: 0; top: 0; width: 1480px; height: 490px; overflow: visible; poin
 .after p { font-size: .9375rem; white-space: nowrap; }
 .ticks { display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 720; font-size: 1.125rem; }
 .ticks li { position: relative; padding-left: 32px; line-height: 24px; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.500 3.500 3.500L17 9' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--green) var(--tick); }
+
+.simple { display: none; }
 
 /* Calm sections */
 .band { padding-block: clamp(60px, 8vw, 112px); scroll-margin-top: 24px; }
@@ -363,20 +366,51 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
   .steps li::before { margin: 0; }
   .about { grid-template-columns: minmax(0, 1fr); }
 }
+/* The top demo on phones: one lead card and the six steps, with the form under them. Every line keeps its place, so the height never changes.
+   Spacing shrinks on short screens, so the steps still fit when the browser shows its address bar. */
+@media (max-width: 599px) {
+  .machine > .now, .machine > .view, .machine > .result { display: none; }
+  .intro { display: contents; }
+  .intro > *, .simple { width: calc(100% - 40px); margin-inline: auto; }
+  .intro > div { padding-top: 8px; }
+  .intro .sub { margin-top: clamp(8px, 7.5svh - 34px, 14px); }
+  .machine { order: 1; margin-top: 14px; margin-top: clamp(9px, 5svh - 18px, 14px); scroll-margin-top: 66px; }
+  html:not(.js) .machine { margin-bottom: 20px; }
+  .try { order: 2; padding-block: 18px 14px; }
+  .try-foot .quiet { min-width: 84px; text-align: right; }
+  .simple { display: block; }
+  .slip { position: relative; padding: 11px 16px; padding-block: clamp(8px, 3.6svh - 12px, 16px); border-radius: 14px; background: var(--cream); }
+  .slip > b, .slip > span { display: block; width: fit-content; max-width: 100%; height: 24px; border-radius: 5px; line-height: 24px; white-space: pre; overflow: hidden; text-overflow: ellipsis; transition: background .2s; }
+  .slip > b { max-width: calc(100% - 76px); height: 29px; font-size: 1.3125rem; font-weight: 780; letter-spacing: -.02em; line-height: 28px; }
+  .slip > .on::after { content: ""; display: inline-block; width: 2px; height: 17px; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+  .act2 .slip > b, .act2 .slip > span { background: var(--butter); box-shadow: 0 0 0 3px var(--butter); }
+  .slip small { position: absolute; right: 16px; top: 15px; top: clamp(12px, 3.6svh - 8px, 20px); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--soft); }
+  .slip p { display: flex; gap: 6px; margin-top: 7px; }
+  .slip i { height: 26px; padding: 0 9px; border-radius: 6px; font-size: .9375rem; font-weight: 700; line-height: 26px; }
+  .slip ul { margin-top: 9px; }
+  .slip li { display: flex; align-items: center; gap: 9px; height: 25px; height: clamp(22px, 3.75svh + 1px, 25px); font-weight: 650; line-height: 20px; }
+  .slip li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #EFE1CB; }
+  .slip li span { border-radius: 6px; transform-origin: 0 50%; }
+  /* Not there yet: a blank bar holds the place */
+  .slip i, .slip li span { background: #EFE1CB; color: transparent; }
+  .act3 .t-new, .act4 .t-sort, .act5 .slip li:first-child span, .act6 .slip li:last-child span { background: var(--butter); animation: seg .35s ease-in-out infinite alternate; }
+  .s3 .t-new, .s4 .t-sort, .s5 .slip li:first-child span, .s6 .slip li:last-child span { color: inherit; animation: pop .35s ease-out; }
+  .s3 .t-new { background: var(--green); color: #fff; }
+  .s4 .t-sort { background: var(--butter); }
+  .s5 .slip li:first-child span, .s6 .slip li:last-child span { background: none; }
+  .s5 .slip li:first-child::before, .s6 .slip li:last-child::before { background: var(--green) var(--tick); }
+  @keyframes pop { 45% { transform: scale(1.1); } }
+  .simple ol { margin-top: 10px; margin-top: clamp(7px, 3.75svh - 14px, 10px); padding: 7px; padding-block: clamp(5px, 2.5svh - 9px, 7px); border-radius: 14px; background: var(--ink); color: #CDBDB6; counter-reset: step; }
+  .simple ol li { display: flex; align-items: center; gap: 11px; height: 30px; height: clamp(23px, 8.75svh - 26px, 38px); padding-inline: 9px; border-radius: 8px; font-weight: 650; line-height: 1.2; counter-increment: step; transition: background .2s, color .2s; }
+  .simple ol li::before { content: counter(step); flex: none; width: 22px; height: 22px; border: 2px solid; border-radius: 50%; font-size: .8125rem; font-weight: 720; line-height: 18px; text-align: center; }
+  :is(.s1 .simple ol li:nth-child(1), .s2 .simple ol li:nth-child(2), .s3 .simple ol li:nth-child(3), .s4 .simple ol li:nth-child(4), .s5 .simple ol li:nth-child(5), .s6 .simple ol li:nth-child(6)) { color: var(--cream); }
+  :is(.s1 .simple ol li:nth-child(1), .s2 .simple ol li:nth-child(2), .s3 .simple ol li:nth-child(3), .s4 .simple ol li:nth-child(4), .s5 .simple ol li:nth-child(5), .s6 .simple ol li:nth-child(6))::before { content: ""; border-color: var(--green); background: var(--green) var(--tick) center / 22px; }
+  .machine:not(.done) .simple ol [aria-current] { background: var(--butter); color: var(--ink); }
+}
 @media (max-width: 599px) {
   .top nav { gap: 14px; }
   .top nav .wide { display: none; }
   .try-row .button { padding: 0 15px; }
-  .result { padding: 12px 10px; }
-  .js .follow .result { inset: auto 8px 8px; height: calc(424px * var(--s, 1) - 16px); padding: 12px 10px; }
-  .io { grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); gap: 5px; }
-  .io > svg { width: 18px; }
-  .io .in, .io .out { padding: 11px 9px 13px 10px; font-size: clamp(.8125rem, 3.7vw, .9375rem); }
-  .io b { font-size: 1.125rem; }
-  .io p { font-size: .875rem; }
-  .tags i { font-size: .875rem; margin-bottom: 4px; }
-  .ticks { flex-direction: column; font-size: 1.0625rem; }
-  .after { align-items: flex-end; }
   .lead { font-size: 1.125rem; }
   .compare table { --rh: 54px; font-size: 1rem; }
   .compare td, .compare thead th + th { width: 27%; }
