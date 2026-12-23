@@ -202,42 +202,6 @@
     });
   }
 
-  function jam() {
-    var box = $('#jam'), button = $('#jam-button'), log = $$('#jam-log li'), live = $('#jam-live'), card = $('.j-card', box), c = clock(), busy = false;
-    var html = '';
-    for (var i = 0; i < 8; i++) html += '<g class="roll"><circle cx="' + (i * 72 + 8) + '" cy="341" r="12" fill="#4A2630"/><path d="M' + i * 72 + ' 341h16" stroke="#FF5A30" stroke-width="4" stroke-linecap="round"/></g>';
-    $('#jam-rollers').innerHTML = html;
-
-    function state(names) { box.setAttribute('class', 'jam ' + names); }
-    function place(x, y, ms) { card.style.setProperty('--t', ms + 'ms'); card.style.setProperty('--x', x + 'px'); card.style.setProperty('--y', y + 'px'); }
-    function say(n) {
-      log.forEach(function (li, i) { li.className = i < n ? 'did' : i === n ? 'on' : ''; });
-      if (log[n]) live.textContent = log[n].textContent;
-    }
-    button.addEventListener('click', async function () {
-      if (busy) return;
-      busy = true;
-      button.setAttribute('aria-disabled', 'true');
-      button.textContent = 'Watch it recover';
-      var id = c.start(), r = box.getBoundingClientRect();
-      if (r.top < 56 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-      try {
-        say(-1); state('run'); place(-130, 246, 0); void card.getBoundingClientRect();
-        place(206, 246, 900); await c.sleep(900, id);
-        say(0); state('hit down'); await c.sleep(2000, id);
-        say(1); state('down'); place(24, 128, 800); await c.sleep(2100, id);
-        say(2); state('down trying'); await c.sleep(1300, id); state('down'); await c.sleep(1000, id);
-        say(3); state('down trying'); await c.sleep(1400, id); place(206, 246, 600); state('run'); await c.sleep(600, id); state('run saved'); await c.sleep(1400, id);
-        say(4); state('run saved alert'); await c.sleep(500, id); place(540, 246, 1300); await c.sleep(1900, id);
-        say(5); await c.sleep(1600, id);
-      } catch (e) { quiet(e); }
-      state('idle saved alert');
-      button.textContent = 'Jam it again';
-      button.removeAttribute('aria-disabled');
-      busy = false;
-    });
-  }
-
   function sorter() {
     var box = $('#sorter'), queue = $('#queue'), bins = $$('.bin', box), button = $('#sort-button'), busy = false, turn = 0;
     var leads = [['Needs help this week', 0], ['Wants to talk in spring', 1], ['Wants a job with you', 2], ['Asks for a call today', 0]];
@@ -402,6 +366,6 @@
 
   try {
     squares(); viewer();
-    if ($('#hero')) { menuAndClock(); systemTabs(); hero(); jam(); sorter(); cleaner(); linker(); }
+    if ($('#hero')) { menuAndClock(); systemTabs(); hero(); sorter(); cleaner(); linker(); }
   } catch (error) { root.className = ''; throw error; }
 })();

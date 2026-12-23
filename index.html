@@ -36,8 +36,8 @@
   <div class="wrap">
     <a class="name" href="/">Lalit</a>
     <nav aria-label="Main">
-      <a class="wide" href="#how">How it works</a>
       <a href="#real-build">Real builds</a>
+      <a class="wide" href="#how">How it works</a>
       <a href="#about">About</a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
@@ -122,67 +122,34 @@
   </div>
 </section>
 
-<section class="band tint" id="breaks">
-  <div class="wrap jam-grid">
-    <div class="jam-head">
-      <h2>When something breaks</h2>
-      <p class="lead">Apps go down sometimes. The system should keep the lead, try again and tell you.</p>
+<section class="band" id="real-build">
+  <div class="wrap">
+    <h2>Real builds</h2>
+    <!-- One <article class="project"> per project. Two fit side by side, and the parts of each pair line up. -->
+    <div class="projects">
+      <article class="project">
+        <div>
+          <h3>From a form to a Telegram alert</h3>
+          <p>I built this with Tally, n8n, Python, Google Sheets and Telegram. When someone sends the form, it checks the lead, saves a good one and sends me an alert.</p>
+        </div>
+        <figure class="film">
+          <video controls playsinline preload="none" poster="/assets/form-leads/poster.webp" width="1920" height="1080" aria-label="Video of a new form lead, from the form to the Telegram alert, then the same form sent again. 39 seconds, no sound."><source src="/assets/form-leads/demo.mp4" type="video/mp4"><a href="/assets/form-leads/demo.mp4">Watch the video</a></video>
+          <figcaption>39 seconds, no sound</figcaption>
+        </figure>
+        <a class="button" href="/form-leads/">See how it works<span class="sr">: form leads</span></a>
+      </article>
+      <article class="project">
+        <div>
+          <h3>Cleaning a messy list of 50 leads</h3>
+          <p>I built this with n8n, Python, Google Sheets and Telegram. I tested it on 50 made-up leads: 17 came out clean and 33 were removed, each with a reason. I also broke the email check on purpose, and no lead was lost.</p>
+        </div>
+        <figure class="film">
+          <video controls playsinline preload="none" poster="/assets/lead-cleanup/poster.webp" width="1920" height="1080" aria-label="Video of the lead cleanup, from the messy list to the clean one. 53 seconds, no sound."><source src="/assets/lead-cleanup/demo.mp4" type="video/mp4"><a href="/assets/lead-cleanup/demo.mp4">Watch the video</a></video>
+          <figcaption>53 seconds, no sound</figcaption>
+        </figure>
+        <a class="button" href="/lead-cleanup/">See how it works<span class="sr">: lead cleanup</span></a>
+      </article>
     </div>
-    <figure class="jam idle" id="jam">
-      <svg viewBox="0 0 520 362" role="img" aria-label="A lead on a belt, a Google Sheets screen, a safe tray and a phone">
-        <g class="shake">
-          <path d="M80 214h12v96H80z" fill="#221016"/><path d="M202 220h12v90h-12zM322 220h12v90h-12z" fill="#221016"/><path d="M432 240h14v70h-14z" fill="#221016"/>
-          <rect x="188" y="72" width="160" height="162" rx="14" fill="#221016"/>
-          <rect x="196" y="80" width="144" height="146" rx="8" fill="#fff"/><path d="M196 112V88a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v24z" fill="#0F7D47"/>
-          <text x="207" y="102" font-size="17" font-weight="720" fill="#fff">Google Sheets</text>
-          <path d="M196 150h144M196 188h144" stroke="#D9DED9" stroke-width="2"/>
-          <g fill="#221016" font-size="16"><text x="207" y="137">Tom Becker</text><text x="207" y="175">Aisha Khan</text></g>
-          <g class="j-row"><path d="M196 189h144v29a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFC83D"/><text x="207" y="213" font-size="16" font-weight="720" fill="#221016">Maya Lopez</text></g>
-          <g class="j-down"><path d="M196 112h144v106a8 8 0 0 1-8 8H204a8 8 0 0 1-8-8z" fill="#FFE3DA"/><g class="j-no"><path d="m254 138 28 28m0-28-28 28" stroke="#C4281A" stroke-width="8" stroke-linecap="round"/><text x="268" y="203" text-anchor="middle" font-size="18" font-weight="720" fill="#8F1C11">No answer</text></g>
-            <g class="j-try"><path class="j-spin" d="M286 142a22 22 0 1 0 4 18M290 134v12h-13" fill="none" stroke="#221016" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="268" y="207" text-anchor="middle" font-size="18" font-weight="720" fill="#221016" id="jam-try">Trying again</text></g></g>
-          <path d="M256 72v-12h24v12z" fill="#221016"/><circle class="j-lamp" cx="268" cy="44" r="19" stroke="#221016" stroke-width="6"/>
-          <g class="j-phone"><rect x="374" y="60" width="130" height="188" rx="20" fill="#221016"/><rect x="382" y="68" width="114" height="172" rx="13" fill="#CFE8F5"/><path d="M382 104V81a13 13 0 0 1 13-13h88a13 13 0 0 1 13 13v23z" fill="#1D86BD"/><text x="393" y="92" font-size="16" font-weight="720" fill="#fff">Telegram</text>
-            <g class="j-msg"><path d="M388 124a10 10 0 0 1 10-10h82a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10h-92z" fill="#fff"/><g font-size="15" fill="#221016"><text x="397" y="136" font-weight="760">Fixed</text><text x="397" y="158">Sheets was</text><text x="397" y="177">down. Lead</text><text x="397" y="196">is saved.</text></g></g></g>
-        </g>
-        <rect x="-40" y="318" width="600" height="44" fill="#221016"/>
-        <path class="j-tread" d="M-40 314H600" stroke="#4A2630" stroke-width="10"/><path class="j-tread j-dash" d="M-40 314H600" stroke="#FF5A30" stroke-width="10" stroke-dasharray="6 28"/>
-        <g id="jam-rollers"></g>
-        <g class="j-card"><g class="j-tilt"><rect width="124" height="66" rx="10" fill="#fff" stroke="#221016" stroke-width="4"/><text x="13" y="28" font-size="18" font-weight="760" fill="#221016">Maya Lopez</text><rect x="12" y="37" width="78" height="21" rx="6" fill="#FFC83D"/><text x="51" y="53" text-anchor="middle" font-size="14" font-weight="720" fill="#221016">Call first</text></g></g>
-        <g class="j-tray"><path d="M10 150h12v36h128v-36h12v56a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><path d="M10 176h152v30a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#FF5A30"/><text x="86" y="203" text-anchor="middle" font-size="18" font-weight="760" fill="#221016">Safe tray</text></g>
-        <g class="j-bang"><path d="m188 236 9 17 18-7-5 19 18 7-17 9 7 18-19-5-7 18-9-17-18 7 5-19-18-7 17-9-7-18 19 5z" fill="#C4281A" transform="translate(-4 8)"/><path d="M190 262v16m0 9v1" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
-      </svg>
-      <figcaption>Demo with a made-up lead</figcaption>
-    </figure>
-    <button class="button needs-js" type="button" id="jam-button">Jam the belt</button>
-    <ol class="log" id="jam-log">
-      <li>Google Sheets stops answering, so the belt stops.</li>
-      <li>The lead waits in a safe tray. It isn’t lost.</li>
-      <li>The system waits and tries again. Still no answer.</li>
-      <li>It tries once more. This time the lead is saved.</li>
-      <li>You get an alert that says what broke and that it’s fixed.</li>
-    </ol>
-    <p class="sr" id="jam-live" aria-live="polite"></p>
-  </div>
-</section>
-
-<section class="band" id="by-hand">
-  <div class="wrap two compare">
-    <div>
-      <h2>What’s left for you to do</h2>
-      <p class="lead">The same new lead, handled by hand and handled by the system.</p>
-    </div>
-    <table>
-      <thead><tr><th scope="col">Job</th><th scope="col">By hand</th><th scope="col">With the system</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Open the form email</th><td><i class="you">You</i></td><td class="belt"><span class="rider" aria-hidden="true"></span>System</td></tr>
-        <tr><th scope="row">Copy the details into a sheet</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
-        <tr><th scope="row">Tidy the details and check the email</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
-        <tr><th scope="row">Look for repeats</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
-        <tr><th scope="row">Decide who to call first</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
-        <tr><th scope="row">Tell the team</th><td><i class="you">You</i></td><td class="belt last">System</td></tr>
-        <tr><th scope="row">Call the lead</th><td><i class="you">You</i></td><td><i class="you">You</i></td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
@@ -249,34 +216,24 @@
   </div>
 </section>
 
-<section class="band" id="real-build">
-  <div class="wrap">
-    <h2>Real builds</h2>
-    <!-- One <article class="project"> per project. Two fit side by side, and the parts of each pair line up. -->
-    <div class="projects">
-      <article class="project">
-        <div>
-          <h3>From a form to a Telegram alert</h3>
-          <p>I built this with Tally, n8n, Python, Google Sheets and Telegram. When someone sends the form, it checks the lead, saves a good one and sends me an alert.</p>
-        </div>
-        <figure class="film">
-          <video controls playsinline preload="none" poster="/assets/form-leads/poster.webp" width="1920" height="1080" aria-label="Video of a new form lead, from the form to the Telegram alert, then the same form sent again. 39 seconds, no sound."><source src="/assets/form-leads/demo.mp4" type="video/mp4"><a href="/assets/form-leads/demo.mp4">Watch the video</a></video>
-          <figcaption>39 seconds, no sound</figcaption>
-        </figure>
-        <a class="button" href="/form-leads/">See how it works<span class="sr">: form leads</span></a>
-      </article>
-      <article class="project">
-        <div>
-          <h3>Cleaning a messy list of 50 leads</h3>
-          <p>I built this with n8n, Python, Google Sheets and Telegram. I tested it on 50 made-up leads: 17 came out clean and 33 were removed, each with a reason.</p>
-        </div>
-        <figure class="film">
-          <video controls playsinline preload="none" poster="/assets/lead-cleanup/poster.webp" width="1920" height="1080" aria-label="Video of the lead cleanup, from the messy list to the clean one. 53 seconds, no sound."><source src="/assets/lead-cleanup/demo.mp4" type="video/mp4"><a href="/assets/lead-cleanup/demo.mp4">Watch the video</a></video>
-          <figcaption>53 seconds, no sound</figcaption>
-        </figure>
-        <a class="button" href="/lead-cleanup/">See how it works<span class="sr">: lead cleanup</span></a>
-      </article>
+<section class="band" id="by-hand">
+  <div class="wrap two compare">
+    <div>
+      <h2>What’s left for you to do</h2>
+      <p class="lead">The same new lead, handled by hand and handled by the system.</p>
     </div>
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">By hand</th><th scope="col">With the system</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open the form email</th><td><i class="you">You</i></td><td class="belt"><span class="rider" aria-hidden="true"></span>System</td></tr>
+        <tr><th scope="row">Copy the details into a sheet</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Tidy the details and check the email</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Look for repeats</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Decide who to call first</th><td><i class="you">You</i></td><td class="belt">System</td></tr>
+        <tr><th scope="row">Tell the team</th><td><i class="you">You</i></td><td class="belt last">System</td></tr>
+        <tr><th scope="row">Call the lead</th><td><i class="you">You</i></td><td><i class="you">You</i></td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 

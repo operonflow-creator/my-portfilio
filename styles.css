@@ -182,50 +182,10 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 .lead { margin-top: 14px; font-size: 1.1875rem; line-height: 1.5; color: var(--soft); max-width: 38em; text-wrap: pretty; }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; }
 
-/* Jam demo */
-.jam-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; gap: 24px 72px; }
-.jam-head { grid-area: 1 / 1; }
-.jam-grid > .button { grid-area: 2 / 1; justify-self: start; min-width: 190px; }
-.log { grid-area: 3 / 1; }
-.jam { grid-area: 1 / 2 / 4 / 3; align-self: start; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
-.jam svg { display: block; width: 100%; font-family: inherit; }
-.jam figcaption { padding: 10px 18px 14px; font-size: .9375rem; color: var(--soft); }
+/* Numbered steps on the project pages */
 .log { counter-reset: n; }
-.log li { position: relative; counter-increment: n; padding: 9px 12px 9px 46px; border-radius: 10px; line-height: 1.4; transition: background .25s; }
-.log li::before { content: counter(n); position: absolute; left: 9px; top: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); font-size: .875rem; font-weight: 720; line-height: 22px; text-align: center; background-position: center; }
-.log .on { background: #FFD9CD; }
-.log .on::before { background: var(--field); }
-.log .did::before { content: ""; border-color: var(--green); background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.500 3.500 3.500L17 9' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 24px; }
-.j-card { transform: translate(var(--x, 206px), var(--y, 246px)); transition: transform var(--t, .7s) var(--ease); }
-.js .jam.idle .j-card { animation: pass 7s linear infinite; }
-@keyframes pass { from { transform: translate(-130px, 246px); } to { transform: translate(540px, 246px); } }
-.jam.idle .j-dash, .jam.run .j-dash { animation: dash .68s linear infinite; }
-.jam.run .j-dash { animation-duration: .3s; }
-@keyframes dash { to { stroke-dashoffset: -34; } }
-.jam.idle .roll { animation: spin 1.6s linear infinite; }
-.jam.run .roll { animation: spin .6s linear infinite; }
-.j-tilt { transform-origin: 62px 66px; transition: transform .25s; }
-.jam.hit .j-tilt { transform: rotate(-7deg); }
-.jam.hit .shake { animation: shake .4s linear; }
-@keyframes shake { 20% { transform: translate(7px, 0); } 40% { transform: translate(-6px, 2px); } 60% { transform: translate(5px, 0); } 80% { transform: translate(-3px, 0); } }
-.j-bang { transform: scale(0); transform-origin: 188px 270px; transition: transform .25s var(--pop); }
-.jam.hit .j-bang { transform: none; }
-.j-lamp { fill: #2BB36B; transition: fill .2s; }
-.jam.down .j-lamp { fill: #E23B2A; animation: lamp .5s ease-in-out infinite alternate; }
-.jam.trying .j-lamp { fill: var(--butter); animation: none; }
-@keyframes lamp { to { fill: #7C1D14; } }
-.j-down, .j-try { opacity: 0; }
-.jam.down .j-down { opacity: 1; }
-.jam.trying .j-no { opacity: 0; }
-.jam.trying .j-try { opacity: 1; }
-.j-spin { transform-box: fill-box; transform-origin: center; }
-.jam.trying .j-spin { animation: spin .9s linear infinite; }
-.js .j-row { opacity: 0; transition: opacity .3s; }
-.jam.saved .j-row { opacity: 1; }
-.js .j-msg { transform: scale(0); transform-origin: 388px 218px; transition: transform .35s var(--pop); }
-.jam.alert .j-msg { transform: none; }
-.j-phone { transform-origin: 439px 240px; }
-.jam.alert .j-phone { animation: buzz .45s linear 2; }
+.log li { position: relative; counter-increment: n; padding: 9px 12px 9px 46px; line-height: 1.4; }
+.log li::before { content: counter(n); position: absolute; left: 9px; top: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); font-size: .875rem; font-weight: 720; line-height: 22px; text-align: center; }
 
 /* By hand or with the system */
 .compare table { --rh: 54px; width: 100%; border-collapse: collapse; text-align: left; }
@@ -336,7 +296,6 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
 .start .film { margin-top: 36px; }
 .story .two p + p { margin-top: 14px; }
 .story h3 + p { margin-top: 8px; }
-.story .log { grid-area: auto; }
 .story .counts + .shots { margin-top: 48px; }
 .story .counts, .story .two + .shot, .story .two + .shots, .story .shots + .two, .story .shot + .two { margin-top: 48px; }
 .story .shots + .two, .story .shot + .two { align-items: center; }
@@ -388,17 +347,14 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
   .story .counts .why { grid-template-columns: minmax(0, 17fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 5fr); }
   .story .counts .why > :first-child { grid-column: auto; }
 }
-@media (max-width: 1159px) { .jam-grid, .two, .system { column-gap: 40px; } }
+@media (max-width: 1159px) { .two, .system { column-gap: 40px; } }
 @media (max-width: 999px) {
   .intro { grid-template-columns: minmax(0, 1fr); padding-block: 8px 14px; }
   h1 { font-size: clamp(2rem, 11.4vw, 5rem); }
   .sub { font-size: 1.125rem; margin-top: 14px; }
 }
 @media (max-width: 859px) {
-  .two, .system, .jam-grid { grid-template-columns: minmax(0, 1fr); }
-  .jam-grid { grid-template-rows: none; gap: 20px; }
-  .jam-grid > * { grid-area: auto !important; }
-  .jam-grid > .button { justify-self: stretch; }
+  .two, .system { grid-template-columns: minmax(0, 1fr); }
   .two { gap: 28px; }
   .start .two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .here, .photo { order: 2; }
@@ -429,7 +385,6 @@ h4 { font-weight: 700; font-size: .9375rem; line-height: 1.3; }
   .rider { left: 6px; top: 16px; width: 22px; height: 28px; background-position: 4px 7px; background-size: 14px 4px; }
   .rider::after { left: 4px; top: 14px; }
   .band { padding-block: 48px; }
-  .jam-grid { gap: 16px; }
   .log li { padding-block: 6px; }
   .log li::before { top: 5px; }
   .system { padding-block: 34px; }
