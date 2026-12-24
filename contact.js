@@ -2,7 +2,7 @@
 // Without this script the form opens the visitor's own email app instead.
 (function () {
   var ENDPOINT = 'https://operonflow.tech/webhook/fb383930-e315-4fa3-b09b-901f2ab03934';
-  var EMAIL = 'operonflow@gmail.com';
+  var EMAIL = 'lalit@operonflow.software';
   var TIMEOUT_MS = 15000;
   var MIN_FILL_MS = 3000; // people take longer than this, bots usually don't
 
